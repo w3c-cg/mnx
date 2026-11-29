@@ -2028,7 +2028,7 @@
       ],
       "properties": {
         "placement": {
-          "$ref": "#/$defs/placement"
+          "$ref": "#/$defs/multi-staff-placement"
         },
         "position": {
           "$ref": "#/$defs/rhythmic-position"

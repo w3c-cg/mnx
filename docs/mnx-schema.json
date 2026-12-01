@@ -22,7 +22,7 @@
       ],
       "properties": {
         "enclosure": {
-          "$ref": "#/$defs/accidental-enclosure"
+          "$ref": "#/$defs/bracket-enclosure"
         },
         "force": {
           "type": "boolean"
@@ -36,30 +36,6 @@
       ],
       "type": "object",
       "unevaluatedProperties": false
-    },
-    "accidental-enclosure": {
-      "allOf": [
-        {
-          "$ref": "#/$defs/global-attrs"
-        }
-      ],
-      "properties": {
-        "symbol": {
-          "$ref": "#/$defs/accidental-enclosure-symbol"
-        }
-      },
-      "required": [
-        "symbol"
-      ],
-      "type": "object",
-      "unevaluatedProperties": false
-    },
-    "accidental-enclosure-symbol": {
-      "enum": [
-        "parentheses",
-        "brackets"
-      ],
-      "type": "string"
     },
     "alter": {
       "type": "integer"
@@ -187,6 +163,30 @@
     "bpm": {
       "exclusiveMinimum": 0,
       "type": "number"
+    },
+    "bracket-enclosure": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/global-attrs"
+        }
+      ],
+      "properties": {
+        "symbol": {
+          "$ref": "#/$defs/bracket-enclosure-symbol"
+        }
+      },
+      "required": [
+        "symbol"
+      ],
+      "type": "object",
+      "unevaluatedProperties": false
+    },
+    "bracket-enclosure-symbol": {
+      "enum": [
+        "parentheses",
+        "brackets"
+      ],
+      "type": "string"
     },
     "breath-mark": {
       "allOf": [
@@ -906,6 +906,9 @@
         "fermata": {
           "$ref": "#/$defs/fermata"
         },
+        "markings": {
+          "$ref": "#/$defs/rest-markings"
+        },
         "staffPosition": {
           "$ref": "#/$defs/staff-position"
         },
@@ -1144,6 +1147,9 @@
         "kitComponent": {
           "$ref": "#/$defs/id"
         },
+        "markings": {
+          "$ref": "#/$defs/kit-note-markings"
+        },
         "notehead": {
           "$ref": "#/$defs/notehead"
         },
@@ -1162,6 +1168,45 @@
       ],
       "type": "object",
       "unevaluatedProperties": false
+    },
+    "kit-note-markings": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/global-attrs"
+        }
+      ],
+      "properties": {
+        "enclosure": {
+          "$ref": "#/$defs/bracket-enclosure"
+        }
+      },
+      "type": "object",
+      "unevaluatedProperties": false
+    },
+    "label-ref": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/global-attrs"
+        }
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/label-ref-type"
+        },
+        "target": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "type": "object",
+      "unevaluatedProperties": false
+    },
+    "label-ref-type": {
+      "enum": [
+        "auto",
+        "name",
+        "shortName"
+      ],
+      "type": "string"
     },
     "language-code": {
       "type": "string"
@@ -1565,6 +1610,9 @@
         }
       ],
       "properties": {
+        "enclosure": {
+          "$ref": "#/$defs/bracket-enclosure"
+        },
         "slideIn": {
           "$ref": "#/$defs/slide-into-note"
         },
@@ -2003,7 +2051,7 @@
       ],
       "properties": {
         "placement": {
-          "$ref": "#/$defs/placement"
+          "$ref": "#/$defs/multi-staff-placement"
         },
         "position": {
           "$ref": "#/$defs/rhythmic-position"
@@ -2073,8 +2121,25 @@
         }
       ],
       "properties": {
+        "markings": {
+          "$ref": "#/$defs/rest-markings"
+        },
         "staffPosition": {
           "$ref": "#/$defs/staff-position"
+        }
+      },
+      "type": "object",
+      "unevaluatedProperties": false
+    },
+    "rest-markings": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/global-attrs"
+        }
+      ],
+      "properties": {
+        "enclosure": {
+          "$ref": "#/$defs/bracket-enclosure"
         }
       },
       "type": "object",
@@ -2464,8 +2529,8 @@
         "label": {
           "$ref": "#/$defs/staff-label"
         },
-        "labelref": {
-          "$ref": "#/$defs/staff-labelref"
+        "labelRef": {
+          "$ref": "#/$defs/label-ref"
         },
         "sources": {
           "items": {
@@ -2522,6 +2587,9 @@
         "label": {
           "$ref": "#/$defs/staff-label"
         },
+        "labelRef": {
+          "$ref": "#/$defs/label-ref"
+        },
         "symbol": {
           "$ref": "#/$defs/staff-symbol"
         },
@@ -2549,13 +2617,6 @@
     "staff-label": {
       "type": "string"
     },
-    "staff-labelref": {
-      "enum": [
-        "name",
-        "shortName"
-      ],
-      "type": "string"
-    },
     "staff-number": {
       "minimum": 1,
       "type": "integer"
@@ -2573,8 +2634,8 @@
         "label": {
           "$ref": "#/$defs/staff-label"
         },
-        "labelref": {
-          "$ref": "#/$defs/staff-labelref"
+        "labelRef": {
+          "$ref": "#/$defs/label-ref"
         },
         "part": {
           "$ref": "#/$defs/id"
@@ -3060,7 +3121,7 @@
       "type": "string"
     }
   },
-  "$id": "https://w3c-cg.github.io/mnx/docs/mnx-schema.json/version/56",
+  "$id": "https://w3c-cg.github.io/mnx/docs/mnx-schema.json/version/60",
   "$ref": "#/$defs/root",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "An encoding of Common Western Music Notation.",

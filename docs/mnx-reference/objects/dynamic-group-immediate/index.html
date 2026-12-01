@@ -54,7 +54,7 @@
 
 
 
-<p>A immediate dynamic is one that applies immediately, as opposed to <a href="../dynamic-group-gradual/">gradually</a>, <a href="../dynamic-group-accent/">temporarily</a> or <a href="../dynamic-group-relative/">relatively</a>.</p>
+<p>An immediate dynamic is one that applies immediately, as opposed to <a href="../dynamic-group-gradual/">gradually</a>, <a href="../dynamic-group-accent/">temporarily</a> or <a href="../dynamic-group-relative/">relatively</a>.</p>
 
 <p>This is used for standard dynamics such as "f" and "p". The dynamic value is an absolute value (not a relative one). This is the most common type of dynamic.</p>
 
@@ -103,7 +103,7 @@
         
     </td>
     <td>Yes</td>
-    <td>The rhythmic position at which this dynamic group starts.</td>
+    <td>The rhythmic position at which this immediate dynamic starts.</td>
 </tr>
 
 <tr>
@@ -150,7 +150,7 @@
         
     </td>
     <td>No</td>
-    <td>Where the dynamic group is positioned, relative to the staff.<br><br>If not provided, the default value is "auto".</td>
+    <td>Where the immediate dynamic is positioned, relative to the staff.<br><br>If not provided, the default value is "auto".</td>
 </tr>
 
 <tr>
@@ -161,7 +161,7 @@
         
     </td>
     <td>No</td>
-    <td>The staff index to which this dynamic group applies. By default, a dynamic group applies to all staffs in the <a href="../part/">part</a>.</td>
+    <td>The staff index to which this immediate dynamic applies. By default, an immediate dynamic applies to all staffs in the <a href="../part/">part</a>.</td>
 </tr>
 
 <tr>
@@ -172,7 +172,7 @@
         
     </td>
     <td>No</td>
-    <td>Points to the ID of the directly previous dynamic group, as a hint to rendering engines that this dynamic group and that previous one should be rendered as a single unit. (Typically this means the dynamics and hairpins are drawn at the same vertical position.)<br><br>There is no limit to the length of a "visuallyContinues" chain. For example, it's perfectly OK for three or four dynamic groups to each define "visuallyContinues" pointing at the previous dynamic group.<br><br>Encoding this is only strictly necessary if it can't be automatically derived by comparing consecutive dynamic groups' "position" and "end" attributes. Rendering engines are encouraged to determine the visuallyContinues value on their own, if it's not explicitly encoded.</td>
+    <td>Points to the ID of the directly previous dynamic, as a hint to rendering engines that this immediate dynamic and that previous one should be rendered as a single unit. (Typically this means the dynamics and hairpins are drawn at the same vertical position.)<br><br>There is no limit to the length of a "visuallyContinues" chain. For example, it's perfectly OK for three or four dynamics to each define "visuallyContinues" pointing at the previous dynamic.<br><br>Encoding this is only strictly necessary if it can't be automatically derived by comparing consecutive dynamics' "position" and "end" attributes. Rendering engines are encouraged to determine the visuallyContinues value on their own, if it's not explicitly encoded.</td>
 </tr>
 
 <tr>
@@ -183,7 +183,7 @@
         
     </td>
     <td>No</td>
-    <td>The voice to which this dynamic group applies. By default, a dynamic group applies to all voices in the <a href="../part/">part</a>.</td>
+    <td>The voice to which this immediate dynamic applies. By default, an immediate dynamic applies to all voices in the <a href="../part/">part</a>.</td>
 </tr>
 
 

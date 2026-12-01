@@ -1180,6 +1180,31 @@
       "type": "object",
       "unevaluatedProperties": false
     },
+    "label-ref": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/global-attrs"
+        }
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/label-ref-type"
+        },
+        "target": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "type": "object",
+      "unevaluatedProperties": false
+    },
+    "label-ref-type": {
+      "enum": [
+        "auto",
+        "name",
+        "shortName"
+      ],
+      "type": "string"
+    },
     "language-code": {
       "type": "string"
     },
@@ -2023,7 +2048,7 @@
       ],
       "properties": {
         "placement": {
-          "$ref": "#/$defs/placement"
+          "$ref": "#/$defs/multi-staff-placement"
         },
         "position": {
           "$ref": "#/$defs/rhythmic-position"
@@ -2501,8 +2526,8 @@
         "label": {
           "$ref": "#/$defs/staff-label"
         },
-        "labelref": {
-          "$ref": "#/$defs/staff-labelref"
+        "labelRef": {
+          "$ref": "#/$defs/label-ref"
         },
         "sources": {
           "items": {
@@ -2559,6 +2584,9 @@
         "label": {
           "$ref": "#/$defs/staff-label"
         },
+        "labelRef": {
+          "$ref": "#/$defs/label-ref"
+        },
         "symbol": {
           "$ref": "#/$defs/staff-symbol"
         },
@@ -2586,13 +2614,6 @@
     "staff-label": {
       "type": "string"
     },
-    "staff-labelref": {
-      "enum": [
-        "name",
-        "shortName"
-      ],
-      "type": "string"
-    },
     "staff-number": {
       "minimum": 1,
       "type": "integer"
@@ -2610,8 +2631,8 @@
         "label": {
           "$ref": "#/$defs/staff-label"
         },
-        "labelref": {
-          "$ref": "#/$defs/staff-labelref"
+        "labelRef": {
+          "$ref": "#/$defs/label-ref"
         },
         "part": {
           "$ref": "#/$defs/id"
@@ -3097,7 +3118,7 @@
       "type": "string"
     }
   },
-  "$id": "https://w3c-cg.github.io/mnx/docs/mnx-schema.json/version/57",
+  "$id": "https://w3c-cg.github.io/mnx/docs/mnx-schema.json/version/58",
   "$ref": "#/$defs/root",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "An encoding of Common Western Music Notation.",

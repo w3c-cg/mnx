@@ -1,5 +1,5 @@
 {
-    "version": 61,
+    "version": 63,
     "format": {
         "name": "MNX",
         "slug": "mnx"
@@ -366,6 +366,18 @@
                         "Note: this value is an array in order to support multi-staff parts."
                     ]
                 },
+                "stringConfigs": {
+                    "items": [
+                        "positioned-string-config"
+                    ],
+                    "description": [
+                        "Encodes information about the instrument's string configuration(s) that begin in this part measure. This includes the tuning (i.e., the sounded pitch of each string).",
+                        "",
+                        "This information makes <a href=\"../note/\">note.tab</a>'s <a href=\"../note-tablature/\">tablature information</a> interpretable. It is not an error for an MNX document to encode note.tab without any part.stringConfigs, but the tab data in such a document is of limited practical use.",
+                        "",
+                        "In the vast majority of music, a part will only encode \"stringConfigs\" in its very first part measure. The only situation in which subsequent measures would change this value is music in which a part's tuning changes during the piece."
+                    ]
+                },
                 "text": {
                     "items": [
                         "positioned-text"
@@ -644,6 +656,14 @@
                         "The primary purpose of this attribute is to override a default staff assignment at the sequence or event level — as in cross-staff keyboard notation."
                     ]
                 },
+                "tab": {
+                    "type": "note-tablature",
+                    "description": [
+                        "Tablature information for this note, e.g., the string and fret.",
+                        "",
+                        "If a note doesn't contain tablature information but it's being displayed in a tablature context, then the tablature should be considered blank, i.e., no rendered fret or string."
+                    ]
+                },
                 "ties": {
                     "type": "tie-list",
                     "description": [
@@ -664,6 +684,25 @@
             "description": [
                 "<p>The note object defines a single note within an event, along with other information pertaining to the note itself rather than to its containing event.</p>"
             ]
+        },
+        "note-tablature": {
+            "title": "note tablature",
+            "kind": "dict",
+            "properties": {
+                "string": {
+                    "type": "positive-integer",
+                    "required": true,
+                    "description": [
+                        "1 is the top string (normally the highest-pitched string), 2 is the next string, etc."
+                    ]
+                },
+                "fret": {
+                    "type": "integer-unsigned",
+                    "description": [
+                        "Note this is optional. If it's not provided, consuming software should calculate it from \"string\" plus the note's \"pitch\" and the part's currently active <a href=\"../positioned-string-config/\">string config</a>."
+                    ]
+                }
+            }
         },
         "barline": {
             "kind": "dict",
@@ -1843,6 +1882,51 @@
             },
             "description": [
                 "<p>Represents a staff config as positioned at a specific location within a measure.</p>"
+            ]
+        },
+        "positioned-string-config": {
+            "title": "positioned string config",
+            "kind": "dict",
+            "properties": {
+                "config": {
+                    "type": "string-config",
+                    "required": true
+                },
+                "position": {
+                    "type": "rhythmic-position",
+                    "description": [
+                        "If this position isn't provided, it's assumed to be the start of the bar."
+                    ]
+                }
+            },
+            "description": [
+                "<p>Represents a string config as positioned at a specific location within a measure.</p>"
+            ]
+        },
+        "string-config": {
+            "title": "string config",
+            "kind": "dict",
+            "properties": {
+                "pitches": {
+                    "type": "pitch-list",
+                    "required": true,
+                    "description": [
+                        "An array of all individual string pitches, from the top string (normally the highest-pitched string) to the bottom string. This represents the instrument's tuning."
+                    ]
+                }
+            },
+            "description": [
+                "<p>Represents a particular configuration of a stringed instrument: namely the tuning but also (in the future) capo information.</p>"
+            ]
+        },
+        "pitch-list": {
+            "title": "pitch list",
+            "kind": "array",
+            "extraJSONSchema": {
+                "minItems": 1
+            },
+            "items": [
+                "pitch"
             ]
         },
         "smufl-glyph": {

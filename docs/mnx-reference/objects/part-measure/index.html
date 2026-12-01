@@ -201,6 +201,20 @@
 </tr>
 
 <tr>
+    <td><nobr><b>stringConfigs</b></nobr></td>
+    <td>
+        
+            An array of
+            
+            <a href="../positioned-string-config/">positioned string config objects</a>
+            
+        
+    </td>
+    <td>No</td>
+    <td>Encodes information about the instrument's string configuration(s) that begin in this part measure. This includes the tuning (i.e., the sounded pitch of each string).<br><br>This information makes <a href="../note/">note.tab</a>'s <a href="../note-tablature/">tablature information</a> interpretable. It is not an error for an MNX document to encode note.tab without any part.stringConfigs, but the tab data in such a document is of limited practical use.<br><br>In the vast majority of music, a part will only encode "stringConfigs" in its very first part measure. The only situation in which subsequent measures would change this value is music in which a part's tuning changes during the piece.</td>
+</tr>
+
+<tr>
     <td><nobr><b>text</b></nobr></td>
     <td>
         
@@ -337,6 +351,8 @@
 <nobr><a href="../../examples/slurs-chords/">Slurs (for chords)</a></nobr>,
 
 <nobr><a href="../../examples/slurs-targeting-specific-notes/">Slurs (targeting specific notes)</a></nobr>,
+
+<nobr><a href="../../examples/tablature/">Tablature</a></nobr>,
 
 <nobr><a href="../../examples/tempo-markings/">Tempo markings</a></nobr>,
 

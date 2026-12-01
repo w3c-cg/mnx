@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>MNX example: Tablature | MNX specification</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../../../static/styles.css">
+
+<style>
+.diff * { font-weight: bold; color: blue !important; }
+</style>
+
+</head>
+
+<body class="has-sidenav">
+<div class="topnav">
+    <button id="toggle" class="toggle">
+        <svg viewBox="0 0 100 80" width="16" height="16" fill="currentColor">
+          <rect width="100" height="20" rx="8"></rect>
+          <rect y="30" width="100" height="20" rx="8"></rect>
+          <rect y="60" width="100" height="20" rx="8"></rect>
+        </svg>
+    </button>
+    <a class="logo" href="../../../">
+        <span class="logo-text">MNX specification</span>
+    </a>
+</div>
+
+
+<div class="content">
+    <nav class="sidenav">
+        <ul>
+<li><a href="../../../">Home</a></li>
+<li><a href="../../objects/">Reference</a>
+    <ul>
+    <li><a href="../../objects/">Objects</a></li>
+    <li><a href="../">Example documents</a></li>
+    <li><a href="../../../mnx-schema.json">Raw JSON Schema</a></li>
+    </ul>
+</li>
+<li><a href="../../../comparisons/musicxml/">MNX and MusicXML</a></li>
+</ul>
+    </nav>
+    <main>
+    
+<p class="breadcrumb">
+    <a href="../../../">MNX specification</a> &gt;
+    <a href="../../">MNX reference</a> &gt;
+    <a href="../">Examples</a> &gt;
+    Tablature
+</p>
+
+<h1>Tablature</h1>
+
+
+<p><img src="../../../static/examples/tablature.png"></p>
+
+
+
+<p>A part specifies its string tuning via a &quot;string config&quot; object. Notes encode their tablature information via note.tab, an object with &quot;string&quot; and &quot;fret&quot; attributes.</p>
+
+
+
+
+<div class="xmlmarkup">{
+   <a class="tag" href="../../objects/root/">"mnx"</a>: {
+      <a class="tag" href="../../objects/mnx/">"version"</a>: <a class="tag" href="../../objects/version-number/">1</a>
+   },
+   <a class="tag" href="../../objects/root/">"global"</a>: {
+      <a class="tag" href="../../objects/global/">"measures"</a>: [
+         {
+            <a class="tag" href="../../objects/measure-global/">"time"</a>: {
+               <a class="tag" href="../../objects/time/">"count"</a>: <a class="tag" href="../../objects/positive-integer/">4</a>,
+               <a class="tag" href="../../objects/time/">"unit"</a>: <a class="tag" href="../../objects/time-signature-unit/">4</a>
+            }
+         },
+         {}
+      ]
+   },
+   <a class="tag" href="../../objects/root/">"parts"</a>: [
+      {
+         <a class="tag" href="../../objects/part/">"measures"</a>: [
+            {
+               <a class="tag" href="../../objects/part-measure/">"clefs"</a>: [
+                  {
+                     <a class="tag" href="../../objects/positioned-clef/">"clef"</a>: {
+                        <a class="tag" href="../../objects/clef/">"sign"</a>: <a class="tag" href="../../objects/clef-sign/">"G"</a>,
+                        <a class="tag" href="../../objects/clef/">"staffPosition"</a>: <a class="tag" href="../../objects/staff-position/">-2</a>
+                     }
+                  }
+               ],
+               <a class="tag" href="../../objects/part-measure/">"sequences"</a>: [
+                  {
+                     <a class="tag" href="../../objects/sequence/">"content"</a>: [
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"quarter"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"notes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">4</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"C"</a>
+                                 },
+                                 <b class="markuphl"><a class="tag" href="../../objects/note/">"tab"</a>:</b> <b class="markuphl">{</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/note-tablature/">"fret"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">3</a>,</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/note-tablature/">"string"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/positive-integer/">5</a></b>
+                                 <b class="markuphl">}</b>
+                              }
+                           ]
+                        },
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"quarter"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"notes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">4</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"D"</a>
+                                 },
+                                 <b class="markuphl"><a class="tag" href="../../objects/note/">"tab"</a>:</b> <b class="markuphl">{</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/note-tablature/">"fret"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">0</a>,</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/note-tablature/">"string"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/positive-integer/">4</a></b>
+                                 <b class="markuphl">}</b>
+                              }
+                           ]
+                        },
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"quarter"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"notes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">4</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"E"</a>
+                                 },
+                                 <b class="markuphl"><a class="tag" href="../../objects/note/">"tab"</a>:</b> <b class="markuphl">{</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/note-tablature/">"fret"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">2</a>,</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/note-tablature/">"string"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/positive-integer/">4</a></b>
+                                 <b class="markuphl">}</b>
+                              }
+                           ]
+                        },
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"quarter"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"notes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">4</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"G"</a>
+                                 },
+                                 <b class="markuphl"><a class="tag" href="../../objects/note/">"tab"</a>:</b> <b class="markuphl">{</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/note-tablature/">"fret"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">0</a>,</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/note-tablature/">"string"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/positive-integer/">3</a></b>
+                                 <b class="markuphl">}</b>
+                              }
+                           ]
+                        }
+                     ]
+                  }
+               ],
+               <b class="markuphl"><a class="tag" href="../../objects/part-measure/">"stringConfigs"</a>:</b> <b class="markuphl">[</b>
+                  <b class="markuphl">{</b>
+                     <b class="markuphl"><a class="tag" href="../../objects/positioned-string-config/">"config"</a>:</b> <b class="markuphl">{</b>
+                        <b class="markuphl"><a class="tag" href="../../objects/string-config/">"pitches"</a>:</b> <b class="markuphl">[</b>
+                           <b class="markuphl">{</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/pitch/">"octave"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/octave/">4</a>,</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/pitch/">"step"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/step/">"E"</a></b>
+                           <b class="markuphl">},</b>
+                           <b class="markuphl">{</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/pitch/">"octave"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/octave/">3</a>,</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/pitch/">"step"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/step/">"B"</a></b>
+                           <b class="markuphl">},</b>
+                           <b class="markuphl">{</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/pitch/">"octave"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/octave/">3</a>,</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/pitch/">"step"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/step/">"G"</a></b>
+                           <b class="markuphl">},</b>
+                           <b class="markuphl">{</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/pitch/">"octave"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/octave/">3</a>,</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/pitch/">"step"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/step/">"D"</a></b>
+                           <b class="markuphl">},</b>
+                           <b class="markuphl">{</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/pitch/">"octave"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/octave/">2</a>,</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/pitch/">"step"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/step/">"A"</a></b>
+                           <b class="markuphl">},</b>
+                           <b class="markuphl">{</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/pitch/">"octave"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/octave/">2</a>,</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/pitch/">"step"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/step/">"E"</a></b>
+                           <b class="markuphl">}</b>
+                        <b class="markuphl">]</b>
+                     <b class="markuphl">}</b>
+                  <b class="markuphl">}</b>
+               <b class="markuphl">]</b>
+            },
+            {
+               <a class="tag" href="../../objects/part-measure/">"sequences"</a>: [
+                  {
+                     <a class="tag" href="../../objects/sequence/">"content"</a>: [
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"whole"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"notes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">4</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"C"</a>
+                                 },
+                                 <b class="markuphl"><a class="tag" href="../../objects/note/">"tab"</a>:</b> <b class="markuphl">{</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/note-tablature/">"fret"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">3</a>,</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/note-tablature/">"string"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/positive-integer/">5</a></b>
+                                 <b class="markuphl">}</b>
+                              },
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">4</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"E"</a>
+                                 },
+                                 <b class="markuphl"><a class="tag" href="../../objects/note/">"tab"</a>:</b> <b class="markuphl">{</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/note-tablature/">"fret"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">2</a>,</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/note-tablature/">"string"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/positive-integer/">4</a></b>
+                                 <b class="markuphl">}</b>
+                              },
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">4</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"G"</a>
+                                 },
+                                 <b class="markuphl"><a class="tag" href="../../objects/note/">"tab"</a>:</b> <b class="markuphl">{</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/note-tablature/">"fret"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">0</a>,</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/note-tablature/">"string"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/positive-integer/">3</a></b>
+                                 <b class="markuphl">}</b>
+                              },
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">5</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"C"</a>
+                                 },
+                                 <b class="markuphl"><a class="tag" href="../../objects/note/">"tab"</a>:</b> <b class="markuphl">{</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/note-tablature/">"fret"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">1</a>,</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/note-tablature/">"string"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/positive-integer/">2</a></b>
+                                 <b class="markuphl">}</b>
+                              }
+                           ]
+                        }
+                     ]
+                  }
+               ]
+            }
+         ]
+      }
+   ]
+}</div>
+
+    </main>
+</div>
+
+
+<script type="text/javascript" src="../../../static/global.js"></script>
+
+</body>
+</html>

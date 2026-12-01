@@ -877,6 +877,16 @@
             "documentPath": "examples/json/note-enclosures.json",
             "imagePath": "examples/note-enclosures.png",
             "featured": false
+        },
+        {
+            "slug": "tablature",
+            "name": "Tablature",
+            "blurb": [
+                "A part specifies its string tuning via a \"string config\" object. Notes encode their tablature information via note.tab, an object with \"string\" and \"fret\" attributes."
+            ],
+            "documentPath": "examples/json/tablature.json",
+            "imagePath": "examples/tablature.png",
+            "featured": false
         }
     ]
 }

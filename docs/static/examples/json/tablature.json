@@ -1,0 +1,136 @@
+{
+  "mnx": {"version": 1},
+  "global": {
+    "measures": [
+      {
+        "time": {"count": 4, "unit": 4}
+      },
+      {}
+    ]
+  },
+  "parts": [
+    {
+      "measures": [
+        {
+          "_x": {
+            "mnxdocs": {
+              "highlight": ["stringConfigs"]
+            }
+          },
+          "clefs": [
+            {"clef": {"sign": "G", "staffPosition": -2}}
+          ],
+          "stringConfigs": [
+            {
+              "config": {
+                "pitches": [
+                  {"step": "E", "octave": 4},
+                  {"step": "B", "octave": 3},
+                  {"step": "G", "octave": 3},
+                  {"step": "D", "octave": 3},
+                  {"step": "A", "octave": 2},
+                  {"step": "E", "octave": 2}
+                ]
+              }
+            }
+          ],
+          "sequences": [
+            {
+              "content": [
+                {
+                  "duration": {"base": "quarter"},
+                  "notes": [
+                    {
+                      "_x": {
+                        "mnxdocs": {"highlight": ["tab"]}
+                      },
+                      "pitch": {"step": "C", "octave": 4},
+                      "tab": {"string": 5, "fret": 3}
+                    }
+                  ]
+                },
+                {
+                  "duration": {"base": "quarter"},
+                  "notes": [
+                    {
+                      "_x": {
+                        "mnxdocs": {"highlight": ["tab"]}
+                      },
+                      "pitch": {"step": "D", "octave": 4},
+                      "tab": {"string": 4, "fret": 0}
+                    }
+                  ]
+                },
+                {
+                  "duration": {"base": "quarter"},
+                  "notes": [
+                    {
+                      "_x": {
+                        "mnxdocs": {"highlight": ["tab"]}
+                      },
+                      "pitch": {"step": "E", "octave": 4},
+                      "tab": {"string": 4, "fret": 2}
+                    }
+                  ]
+                },
+                {
+                  "duration": {"base": "quarter"},
+                  "notes": [
+                    {
+                      "_x": {
+                        "mnxdocs": {"highlight": ["tab"]}
+                      },
+                      "pitch": {"step": "G", "octave": 4},
+                      "tab": {"string": 3, "fret": 0}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sequences": [
+            {
+              "content": [
+                {
+                  "duration": {"base": "whole"},
+                  "notes": [
+                    {
+                      "_x": {
+                        "mnxdocs": {"highlight": ["tab"]}
+                      },
+                      "pitch": {"step": "C", "octave": 4},
+                      "tab": {"string": 5, "fret": 3}
+                    },
+                    {
+                      "_x": {
+                        "mnxdocs": {"highlight": ["tab"]}
+                      },
+                      "pitch": {"step": "E", "octave": 4},
+                      "tab": {"string": 4, "fret": 2}
+                    },
+                    {
+                      "_x": {
+                        "mnxdocs": {"highlight": ["tab"]}
+                      },
+                      "pitch": {"step": "G", "octave": 4},
+                      "tab": {"string": 3, "fret": 0}
+                    },
+                    {
+                      "_x": {
+                        "mnxdocs": {"highlight": ["tab"]}
+                      },
+                      "pitch": {"step": "C", "octave": 5},
+                      "tab": {"string": 2, "fret": 1}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

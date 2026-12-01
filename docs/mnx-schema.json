@@ -906,6 +906,9 @@
         "fermata": {
           "$ref": "#/$defs/fermata"
         },
+        "markings": {
+          "$ref": "#/$defs/rest-markings"
+        },
         "staffPosition": {
           "$ref": "#/$defs/staff-position"
         },

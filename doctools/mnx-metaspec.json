@@ -263,18 +263,6 @@
                         "",
                         "If not provided, the default is 1."
                     ]
-                },
-                "transposition": {
-                    "type": "part-transposition",
-                    "description": [
-                        "The instrument's transposition (used for transposing instruments such as B-flat clarinet). Specifies the interval that transforms a sounding pitch into a written pitch.",
-                        "",
-                        "For example, a B-flat clarinet, which is written a major-second above sounded pitch, would use the interval {\"staffDistance\": 1, \"halfSteps\": 2}.",
-                        "",
-                        "A piccolo, which is written an octave lower than sounded pitch, would use the interval {\"staffDistance\": -7, \"halfSteps\": -12}.",
-                        "",
-                        "(Note for MusicXML users: the direction of transposition is the opposite of MusicXML.)"
-                    ]
                 }
             },
             "description": [
@@ -384,6 +372,22 @@
                     ],
                     "description": [
                         "Text whose display begins in this part-measure."
+                    ]
+                },
+                "transpositions": {
+                    "items": [
+                        "positioned-transposition"
+                    ],
+                    "description": [
+                        "The instrument transpositions that begin in this part measure. Each transposition remains in effect until another one replaces it, and it applies to all staves in the part.",
+                        "",
+                        "A transposition specifies the interval that transforms a sounding pitch into a written pitch. For example, a B-flat clarinet, which is written a major-second above sounded pitch, would use the interval {\"staffDistance\": 1, \"halfSteps\": 2}. A piccolo, which is written an octave lower than sounded pitch, would use the interval {\"staffDistance\": -7, \"halfSteps\": -12}.",
+                        "",
+                        "(Note for MusicXML users: the direction of transposition is the opposite of MusicXML.)",
+                        "",
+                        "If no transposition is in effect, the part is not transposed. To return to concert pitch, encode the interval {\"staffDistance\": 0, \"halfSteps\": 0}.",
+                        "",
+                        "In most music, a part will only encode \"transpositions\" in its very first part measure. A later transposition changes how the same instrument is written, which is most common in horn and trumpet parts (for example, from horn in F to horn in E). A different instrument is encoded as a separate part."
                     ]
                 }
             },
@@ -1903,6 +1907,25 @@
                 "<p>Represents a string config as positioned at a specific location within a measure.</p>"
             ]
         },
+        "positioned-transposition": {
+            "title": "positioned transposition",
+            "kind": "dict",
+            "properties": {
+                "position": {
+                    "type": "rhythmic-position",
+                    "description": [
+                        "If this position isn't provided, it's assumed to be the start of the bar."
+                    ]
+                },
+                "transposition": {
+                    "type": "transposition",
+                    "required": true
+                }
+            },
+            "description": [
+                "<p>Represents a transposition as positioned at a specific location within a measure. It applies to all staves in the part.</p>"
+            ]
+        },
         "string-config": {
             "title": "string config",
             "kind": "dict",
@@ -3267,8 +3290,7 @@
             "title": "integer (signed)",
             "kind": "integer"
         },
-        "part-transposition": {
-            "title": "part transposition",
+        "transposition": {
             "kind": "dict",
             "properties": {
                 "interval": {
@@ -3295,7 +3317,7 @@
                 }
             },
             "description": [
-                "<p>Describes a part's instrument transposition, including the transposition interval and number of fifths at which key signatures \"flip\" enharmonically.</p>"
+                "<p>Describes an instrument transposition, including the transposition interval and number of fifths at which key signatures \"flip\" enharmonically.</p>"
             ]
         },
         "written": {
@@ -3304,7 +3326,7 @@
                 "diatonicDelta": {
                     "type": "integer-signed",
                     "description": [
-                        "After computing the transposed pitch by applying the part's transposition and any necessary \"keyFifthsFlipAt\" value, this specifies the number of diatonic steps to add or remove to obtain the final written pitch.",
+                        "After computing the transposed pitch by applying the transposition in effect and any necessary \"keyFifthsFlipAt\" value, this specifies the number of diatonic steps to add or remove to obtain the final written pitch.",
                         "",
                         "If not specified, the value is 0.",
                         "",

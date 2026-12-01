@@ -1997,13 +1997,6 @@
       "type": "object",
       "unevaluatedProperties": false
     },
-    "pitch-list": {
-      "items": {
-        "$ref": "#/$defs/pitch"
-      },
-      "minItems": 1,
-      "type": "array"
-    },
     "placement": {
       "enum": [
         "above",
@@ -2775,15 +2768,39 @@
         }
       ],
       "properties": {
-        "pitches": {
-          "$ref": "#/$defs/pitch-list"
+        "strings": {
+          "$ref": "#/$defs/string-info-list"
         }
       },
       "required": [
-        "pitches"
+        "strings"
       ],
       "type": "object",
       "unevaluatedProperties": false
+    },
+    "string-info": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/global-attrs"
+        }
+      ],
+      "properties": {
+        "pitch": {
+          "$ref": "#/$defs/pitch"
+        }
+      },
+      "required": [
+        "pitch"
+      ],
+      "type": "object",
+      "unevaluatedProperties": false
+    },
+    "string-info-list": {
+      "items": {
+        "$ref": "#/$defs/string-info"
+      },
+      "minItems": 1,
+      "type": "array"
     },
     "strong-accent": {
       "allOf": [
@@ -3205,7 +3222,7 @@
       "type": "string"
     }
   },
-  "$id": "https://w3c-cg.github.io/mnx/docs/mnx-schema.json/version/63",
+  "$id": "https://w3c-cg.github.io/mnx/docs/mnx-schema.json/version/64",
   "$ref": "#/$defs/root",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "An encoding of Common Western Music Notation.",

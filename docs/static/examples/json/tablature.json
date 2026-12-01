@@ -23,13 +23,13 @@
           "stringConfigs": [
             {
               "config": {
-                "pitches": [
-                  {"step": "E", "octave": 4},
-                  {"step": "B", "octave": 3},
-                  {"step": "G", "octave": 3},
-                  {"step": "D", "octave": 3},
-                  {"step": "A", "octave": 2},
-                  {"step": "E", "octave": 2}
+                "strings": [
+                  {"pitch": {"step": "E", "octave": 4}},
+                  {"pitch": {"step": "B", "octave": 3}},
+                  {"pitch": {"step": "G", "octave": 3}},
+                  {"pitch": {"step": "D", "octave": 3}},
+                  {"pitch": {"step": "A", "octave": 2}},
+                  {"pitch": {"step": "E", "octave": 2}}
                 ]
               }
             }

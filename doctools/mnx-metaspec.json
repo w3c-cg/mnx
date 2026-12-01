@@ -1,5 +1,5 @@
 {
-    "version": 63,
+    "version": 64,
     "format": {
         "name": "MNX",
         "slug": "mnx"
@@ -1907,11 +1907,11 @@
             "title": "string config",
             "kind": "dict",
             "properties": {
-                "pitches": {
-                    "type": "pitch-list",
+                "strings": {
+                    "type": "string-info-list",
                     "required": true,
                     "description": [
-                        "An array of all individual string pitches, from the top string (normally the highest-pitched string) to the bottom string. This represents the instrument's tuning."
+                        "An array of all the instrument's individual strings, from the top string (normally the highest-pitched string) to the bottom string. This represents the instrument's tuning."
                     ]
                 }
             },
@@ -1919,14 +1919,29 @@
                 "<p>Represents a particular configuration of a stringed instrument: namely the tuning but also (in the future) capo information.</p>"
             ]
         },
-        "pitch-list": {
-            "title": "pitch list",
+        "string-info-list": {
             "kind": "array",
             "extraJSONSchema": {
                 "minItems": 1
             },
             "items": [
-                "pitch"
+                "string-info"
+            ]
+        },
+        "string-info": {
+            "title": "string info",
+            "kind": "dict",
+            "properties": {
+                "pitch": {
+                    "type": "pitch",
+                    "required": true,
+                    "description": [
+                        "The sounded pitch of this string."
+                    ]
+                }
+            },
+            "description": [
+                "<p>Represents information about a single string in a string instrument, namely its tuning.</p>"
             ]
         },
         "smufl-glyph": {

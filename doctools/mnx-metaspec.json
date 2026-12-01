@@ -735,7 +735,7 @@
                 }
             },
             "description": [
-                "<p>Notations that apply to a specific <a href=\"../rest/\">rest</a>. See also <a href=\"../event-markings/\">event markings</a>.</p>"
+                "<p>Notations that apply to a specific <a href=\"../rest/\">rest</a>. See also <a href=\"../event-markings/\">event markings</a> and <a href=\"../note-markings/\">note markings</a>.</p>"
             ]
         },
         "tie": {
@@ -2392,7 +2392,7 @@
                 }
             },
             "description": [
-                "<p>\"Markings\" is a catch-all container for notations that apply to a specific note. See also <a href=\"../event-markings/\">event markings</a>.</p>"
+                "<p>\"Markings\" is a catch-all container for notations that apply to a specific note. See also <a href=\"../event-markings/\">event markings</a> and <a href=\"../rest-markings/\">rest markings</a>.</p>"
             ]
         },
         "slide-into-note": {
@@ -2494,7 +2494,7 @@
                 }
             },
             "description": [
-                "<p>\"Markings\" is a catch-all container for notations that apply to an entire event, such as articulations and single-note tremolos. See also <a href=\"../note-markings/\">note markings</a>.</p>"
+                "<p>\"Markings\" is a catch-all container for notations that apply to an entire event, such as articulations and single-note tremolos. See also <a href=\"../note-markings/\">note markings</a> and <a href=\"../rest-markings/\">rest markings</a>.</p>"
             ]
         },
         "staccato": {

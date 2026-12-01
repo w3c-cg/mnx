@@ -1,5 +1,5 @@
 {
-    "version": 59,
+    "version": 60,
     "format": {
         "name": "MNX",
         "slug": "mnx"
@@ -728,7 +728,7 @@
                 "enclosure": {
                     "type": "bracket-enclosure",
                     "description": [
-                        "Specifies that this rest (including its augmentation dots) is enclosed in a pair of parentheses or square brackets.",
+                        "Specifies that this rest (including any augmentation dots) is enclosed in a pair of parentheses or square brackets.",
                         "",
                         "The enclosure does not change duration or playback.",
                         "",
@@ -737,7 +737,7 @@
                 }
             },
             "description": [
-                "<p>Notations that apply to a specific <a href=\"../rest/\">rest</a>. See also <a href=\"../event-markings/\">event markings</a> and <a href=\"../note-markings/\">note markings</a>.</p>"
+                "<p>Notations that apply to a specific <a href=\"../rest/\">rest</a> or <a href=\"../full-measure-rest/\">full-measure rest</a>. See also <a href=\"../event-markings/\">event markings</a> and <a href=\"../note-markings/\">note markings</a>.</p>"
             ]
         },
         "tie": {
@@ -3496,6 +3496,12 @@
             "properties": {
                 "fermata": {
                     "type": "fermata"
+                },
+                "markings": {
+                    "type": "rest-markings",
+                    "description": [
+                        "Various markings that apply to this full-measure rest."
+                    ]
                 },
                 "staffPosition": {
                     "type": "staff-position",

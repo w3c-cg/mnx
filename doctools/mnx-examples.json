@@ -620,7 +620,7 @@
                 "",
                 "A score references a particular layout. The layout object is where the style information is contained: which parts, in which order.",
                 "",
-                "In the \"TwoStaffChord\" score, the tenor and bass switch from chords to separate stem directions at measure 2. This is encoded as a single staff change targeting the TB staff."
+                "In the \"TwoStaffChord\" score, the tenor and bass switch from chords to separate stem directions at measure 2. This is encoded as a staff change targeting the TB staff."
             ],
             "documentPath": "examples/json/multiple-layouts.json",
             "imagePath": "examples/multiple-layouts.png",
@@ -640,7 +640,7 @@
             "blurb": [
                 "Note only the music in the first measure is encoded here.",
                 "",
-                "Partway through the first measure, the Oberwerk voice moves onto the top staff (stems down, below the main voice) and the middle staff carries only the Hauptwerk voice. This is encoded with one layout plus two staff changes, targeting just the two staves that change."
+                "Partway through the first measure, the Oberwerk voice moves onto the top staff (stems down, below the main voice) and the middle staff contains only the Hauptwerk voice. This is encoded with one layout plus two staff changes, targeting just the two staves that change."
             ],
             "documentPath": "examples/json/organ-layout.json",
             "imagePath": "examples/organ-layout.png",

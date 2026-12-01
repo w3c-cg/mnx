@@ -728,9 +728,11 @@
                 "enclosure": {
                     "type": "bracket-enclosure",
                     "description": [
-                        "A pair of parentheses or square brackets enclosing this rest and its augmentation dots.",
+                        "Specifies that this rest (including its augmentation dots) is enclosed in a pair of parentheses or square brackets.",
                         "",
-                        "The enclosure does not change duration or playback. If omitted, the rest has no enclosure."
+                        "The enclosure does not change duration or playback.",
+                        "",
+                        "If omitted, the rest has no enclosure."
                     ]
                 }
             },
@@ -2379,9 +2381,11 @@
                 "enclosure": {
                     "type": "bracket-enclosure",
                     "description": [
-                        "A pair of parentheses or square brackets enclosing this note's notehead, augmentation dots, and any displayed accidentals. Any parentheses or brackets around the accidentals are inside the note's enclosure. Stems, flags, beams, and other markings are outside it.",
+                        "A pair of parentheses or square brackets enclosing this note's notehead, augmentation dots, and any displayed accidentals. Any parentheses or brackets around the accidentals are inside the note's enclosure. Stems, flags, beams, and other markings are outside it. In a chord, only the marked note is enclosed.",
                         "",
-                        "In a chord, only the marked note is enclosed. The enclosure does not change pitch, duration, or playback. If omitted, the note has no enclosure."
+                        "The enclosure does not change pitch, duration, or playback.",
+                        "",
+                        "If omitted, the note has no enclosure."
                     ]
                 },
                 "slideIn": {
@@ -2799,7 +2803,7 @@
                 }
             },
             "description": [
-                "<p>A pair of parentheses or square brackets enclosing notation. The property using this object defines which notation is enclosed.</p>"
+                "<p>A pair of parentheses or square brackets enclosing notation.</p>"
             ]
         },
         "measure-rhythmic-position": {
@@ -3233,9 +3237,11 @@
                 "enclosure": {
                     "type": "bracket-enclosure",
                     "description": [
-                        "A pair of parentheses or square brackets enclosing this note's notehead, augmentation dots, and any displayed accidentals. Any parentheses or brackets around the accidentals are inside the note's enclosure. Stems, flags, beams, and other markings are outside it.",
+                        "A pair of parentheses or square brackets enclosing this note's notehead, augmentation dots, and any displayed accidentals. Any parentheses or brackets around the accidentals are inside the note's enclosure. Stems, flags, beams, and other markings are outside it. In a chord, only the marked note is enclosed.",
                         "",
-                        "In a chord, only the marked note is enclosed. The enclosure does not change sound, duration, or playback. If omitted, the note has no enclosure."
+                        "The enclosure does not change sound, duration, or playback.",
+                        "",
+                        "If omitted, the note has no enclosure."
                     ]
                 }
             },

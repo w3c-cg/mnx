@@ -58,7 +58,7 @@
 
 
 
-<p>Note only the music in the first measure is encoded here.</p>
+<p>Note only the music in the first measure is encoded here.<br><br>Partway through the first measure, the Oberwerk voice moves onto the top staff (stems down, below the main voice) and the middle staff contains only the Hauptwerk voice. This is encoded with one layout plus two staff changes, targeting just the two staves that change.</p>
 
 
 
@@ -92,6 +92,7 @@
                <a class="tag" href="../../objects/staff-group/">"type"</a>: "group",
                <a class="tag" href="../../objects/staff-group/">"content"</a>: [
                   {
+                     <b class="markuphl"><a class="tag" href="../../objects/staff/">"id"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"organUpper"</a>,</b>
                      <a class="tag" href="../../objects/staff/">"type"</a>: "staff",
                      <a class="tag" href="../../objects/staff/">"sources"</a>: [
                         {
@@ -101,6 +102,7 @@
                      ]
                   },
                   {
+                     <b class="markuphl"><a class="tag" href="../../objects/staff/">"id"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"organMiddle"</a>,</b>
                      <a class="tag" href="../../objects/staff/">"type"</a>: "staff",
                      <a class="tag" href="../../objects/staff/">"sources"</a>: [
                         {
@@ -111,49 +113,6 @@
                   }
                ],
                <a class="tag" href="../../objects/staff-group/">"symbol"</a>: <a class="tag" href="../../objects/staff-symbol/">"brace"</a>
-            },
-            {
-               <a class="tag" href="../../objects/staff/">"type"</a>: "staff",
-               <a class="tag" href="../../objects/staff/">"sources"</a>: [
-                  {
-                     <a class="tag" href="../../objects/staff-source/">"part"</a>: <a class="tag" href="../../objects/id/">"organ"</a>,
-                     <a class="tag" href="../../objects/staff-source/">"staff"</a>: <a class="tag" href="../../objects/staff-number/">3</a>
-                  }
-               ]
-            }
-         ]
-      },
-      {
-         <a class="tag" href="../../objects/system-layout/">"id"</a>: <a class="tag" href="../../objects/id/">"organ3StaffSplitOber"</a>,
-         <a class="tag" href="../../objects/system-layout/">"content"</a>: [
-            {
-               <a class="tag" href="../../objects/staff-group/">"type"</a>: "group",
-               <a class="tag" href="../../objects/staff-group/">"content"</a>: [
-                  {
-                     <a class="tag" href="../../objects/staff/">"type"</a>: "staff",
-                     <a class="tag" href="../../objects/staff/">"sources"</a>: [
-                        {
-                           <a class="tag" href="../../objects/staff-source/">"part"</a>: <a class="tag" href="../../objects/id/">"organ"</a>,
-                           <a class="tag" href="../../objects/staff-source/">"stem"</a>: <a class="tag" href="../../objects/stem-direction/">"up"</a>,
-                           <a class="tag" href="../../objects/staff-source/">"voice"</a>: <a class="tag" href="../../objects/voice-name/">"Main"</a>
-                        },
-                        {
-                           <a class="tag" href="../../objects/staff-source/">"part"</a>: <a class="tag" href="../../objects/id/">"organ"</a>,
-                           <a class="tag" href="../../objects/staff-source/">"stem"</a>: <a class="tag" href="../../objects/stem-direction/">"down"</a>,
-                           <a class="tag" href="../../objects/staff-source/">"voice"</a>: <a class="tag" href="../../objects/voice-name/">"Oberwerk"</a>
-                        }
-                     ]
-                  },
-                  {
-                     <a class="tag" href="../../objects/staff/">"type"</a>: "staff",
-                     <a class="tag" href="../../objects/staff/">"sources"</a>: [
-                        {
-                           <a class="tag" href="../../objects/staff-source/">"part"</a>: <a class="tag" href="../../objects/id/">"organ"</a>,
-                           <a class="tag" href="../../objects/staff-source/">"voice"</a>: <a class="tag" href="../../objects/voice-name/">"Hauptwerk"</a>
-                        }
-                     ]
-                  }
-               ]
             },
             {
                <a class="tag" href="../../objects/staff/">"type"</a>: "staff",
@@ -365,25 +324,99 @@
                <a class="tag" href="../../objects/page/">"systems"</a>: [
                   {
                      <a class="tag" href="../../objects/system/">"layout"</a>: <a class="tag" href="../../objects/id/">"organ3Staff"</a>,
-                     <a class="tag" href="../../objects/system/">"layoutChanges"</a>: [
-                        {
-                           <a class="tag" href="../../objects/layout-change/">"layout"</a>: <a class="tag" href="../../objects/id/">"organ3StaffSplitOber"</a>,
-                           <a class="tag" href="../../objects/layout-change/">"location"</a>: {
-                              <a class="tag" href="../../objects/measure-rhythmic-position/">"measure"</a>: <a class="tag" href="../../objects/id/">"m1"</a>,
-                              <a class="tag" href="../../objects/measure-rhythmic-position/">"position"</a>: {
-                                 <a class="tag" href="../../objects/rhythmic-position/">"fraction"</a>: [
-                                    <a class="tag" href="../../objects/integer-unsigned/">3</a>,
-                                    <a class="tag" href="../../objects/integer-unsigned/">8</a>
-                                 ]
-                              }
-                           }
-                        }
-                     ],
-                     <a class="tag" href="../../objects/system/">"measure"</a>: <a class="tag" href="../../objects/id/">"m1"</a>
+                     <a class="tag" href="../../objects/system/">"measure"</a>: <a class="tag" href="../../objects/id/">"m1"</a>,
+                     <b class="markuphl"><a class="tag" href="../../objects/system/">"staffChanges"</a>:</b> <b class="markuphl">[</b>
+                        <b class="markuphl">{</b>
+                           <b class="markuphl"><a class="tag" href="../../objects/staff-change/">"sources"</a>:</b> <b class="markuphl">[</b>
+                              <b class="markuphl">{</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/staff-source/">"part"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"organ"</a>,</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/staff-source/">"stem"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/stem-direction/">"up"</a>,</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/staff-source/">"voice"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/voice-name/">"Main"</a></b>
+                              <b class="markuphl">},</b>
+                              <b class="markuphl">{</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/staff-source/">"part"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"organ"</a>,</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/staff-source/">"stem"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/stem-direction/">"down"</a>,</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/staff-source/">"voice"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/voice-name/">"Oberwerk"</a></b>
+                              <b class="markuphl">}</b>
+                           <b class="markuphl">],</b>
+                           <b class="markuphl"><a class="tag" href="../../objects/staff-change/">"staff"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"organUpper"</a>,</b>
+                           <b class="markuphl"><a class="tag" href="../../objects/staff-change/">"start"</a>:</b> <b class="markuphl">{</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/measure-rhythmic-position/">"measure"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"m1"</a>,</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/measure-rhythmic-position/">"position"</a>:</b> <b class="markuphl">{</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/rhythmic-position/">"fraction"</a>:</b> <b class="markuphl">[</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">3</a>,</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">8</a></b>
+                                 <b class="markuphl">]</b>
+                              <b class="markuphl">}</b>
+                           <b class="markuphl">}</b>
+                        <b class="markuphl">},</b>
+                        <b class="markuphl">{</b>
+                           <b class="markuphl"><a class="tag" href="../../objects/staff-change/">"sources"</a>:</b> <b class="markuphl">[</b>
+                              <b class="markuphl">{</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/staff-source/">"part"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"organ"</a>,</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/staff-source/">"voice"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/voice-name/">"Hauptwerk"</a></b>
+                              <b class="markuphl">}</b>
+                           <b class="markuphl">],</b>
+                           <b class="markuphl"><a class="tag" href="../../objects/staff-change/">"staff"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"organMiddle"</a>,</b>
+                           <b class="markuphl"><a class="tag" href="../../objects/staff-change/">"start"</a>:</b> <b class="markuphl">{</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/measure-rhythmic-position/">"measure"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"m1"</a>,</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/measure-rhythmic-position/">"position"</a>:</b> <b class="markuphl">{</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/rhythmic-position/">"fraction"</a>:</b> <b class="markuphl">[</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">3</a>,</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">8</a></b>
+                                 <b class="markuphl">]</b>
+                              <b class="markuphl">}</b>
+                           <b class="markuphl">}</b>
+                        <b class="markuphl">}</b>
+                     <b class="markuphl">]</b>
                   },
                   {
-                     <a class="tag" href="../../objects/system/">"layout"</a>: <a class="tag" href="../../objects/id/">"organ3StaffSplitOber"</a>,
-                     <a class="tag" href="../../objects/system/">"measure"</a>: <a class="tag" href="../../objects/id/">"m6"</a>
+                     <a class="tag" href="../../objects/system/">"layout"</a>: <a class="tag" href="../../objects/id/">"organ3Staff"</a>,
+                     <a class="tag" href="../../objects/system/">"measure"</a>: <a class="tag" href="../../objects/id/">"m6"</a>,
+                     <b class="markuphl"><a class="tag" href="../../objects/system/">"staffChanges"</a>:</b> <b class="markuphl">[</b>
+                        <b class="markuphl">{</b>
+                           <b class="markuphl"><a class="tag" href="../../objects/staff-change/">"sources"</a>:</b> <b class="markuphl">[</b>
+                              <b class="markuphl">{</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/staff-source/">"part"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"organ"</a>,</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/staff-source/">"stem"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/stem-direction/">"up"</a>,</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/staff-source/">"voice"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/voice-name/">"Main"</a></b>
+                              <b class="markuphl">},</b>
+                              <b class="markuphl">{</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/staff-source/">"part"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"organ"</a>,</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/staff-source/">"stem"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/stem-direction/">"down"</a>,</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/staff-source/">"voice"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/voice-name/">"Oberwerk"</a></b>
+                              <b class="markuphl">}</b>
+                           <b class="markuphl">],</b>
+                           <b class="markuphl"><a class="tag" href="../../objects/staff-change/">"staff"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"organUpper"</a>,</b>
+                           <b class="markuphl"><a class="tag" href="../../objects/staff-change/">"start"</a>:</b> <b class="markuphl">{</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/measure-rhythmic-position/">"measure"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"m6"</a>,</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/measure-rhythmic-position/">"position"</a>:</b> <b class="markuphl">{</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/rhythmic-position/">"fraction"</a>:</b> <b class="markuphl">[</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">0</a>,</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">1</a></b>
+                                 <b class="markuphl">]</b>
+                              <b class="markuphl">}</b>
+                           <b class="markuphl">}</b>
+                        <b class="markuphl">},</b>
+                        <b class="markuphl">{</b>
+                           <b class="markuphl"><a class="tag" href="../../objects/staff-change/">"sources"</a>:</b> <b class="markuphl">[</b>
+                              <b class="markuphl">{</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/staff-source/">"part"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"organ"</a>,</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/staff-source/">"voice"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/voice-name/">"Hauptwerk"</a></b>
+                              <b class="markuphl">}</b>
+                           <b class="markuphl">],</b>
+                           <b class="markuphl"><a class="tag" href="../../objects/staff-change/">"staff"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"organMiddle"</a>,</b>
+                           <b class="markuphl"><a class="tag" href="../../objects/staff-change/">"start"</a>:</b> <b class="markuphl">{</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/measure-rhythmic-position/">"measure"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"m6"</a>,</b>
+                              <b class="markuphl"><a class="tag" href="../../objects/measure-rhythmic-position/">"position"</a>:</b> <b class="markuphl">{</b>
+                                 <b class="markuphl"><a class="tag" href="../../objects/rhythmic-position/">"fraction"</a>:</b> <b class="markuphl">[</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">0</a>,</b>
+                                    <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">1</a></b>
+                                 <b class="markuphl">]</b>
+                              <b class="markuphl">}</b>
+                           <b class="markuphl">}</b>
+                        <b class="markuphl">}</b>
+                     <b class="markuphl">]</b>
                   }
                ]
             }

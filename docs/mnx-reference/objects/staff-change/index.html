@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>The layout change object | MNX specification</title>
+<title>The staff change object | MNX specification</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="../../../static/styles.css">
@@ -44,17 +44,19 @@
     <a href="../../../">MNX specification</a> &gt;
     <a href="../../">MNX reference</a> &gt;
     <a href="../">Objects</a> &gt;
-    layout change
+    staff change
 </p>
 
-<h1>The layout change object</h1>
+<h1>The staff change object</h1>
 
 <p><b>Type:</b> Dictionary</p>
 
 
 
 
-<p>The layout change object lets you indicate a change in layout in the middle of a system — usually, but not necessarily, due to changes in stemming.</p>
+<p>The staff change object changes a single <a href="../staff/">staff</a> of a <a href="../system/">system</a>'s layout for a range of rhythmic positions within that system. Only the staff that changes is specified. All other staves continue to follow the layout, and the number and order of staves, and their groups, symbols and barline connections, are fixed for the entire system.</p>
+
+<p>A staff change replaces the staff's sources, for example to change stem directions or to split a part's voices onto different staves.</p>
 
 
 
@@ -72,25 +74,50 @@
 
 
 <tr>
-    <td><nobr><b>layout</b></nobr></td>
+    <td><nobr><b>end</b></nobr></td>
+    <td>
+        
+        <a href="../measure-rhythmic-position/">measure rhythmic position</a>
+        
+    </td>
+    <td>No</td>
+    <td>The position where this change ends (exclusive). Starting at this position, the staff reverts to its definition in the layout. It must be later than "start" and must be within this system.<br><br>If not provided, the change lasts until the end of the system.</td>
+</tr>
+
+<tr>
+    <td><nobr><b>sources</b></nobr></td>
+    <td>
+        
+            An array of
+            
+            <a href="../staff-source/">staff source objects</a>
+            
+        
+    </td>
+    <td>Yes</td>
+    <td>The staff sources to use for this staff within the range of this change. These replace the staff's "sources" from the layout.</td>
+</tr>
+
+<tr>
+    <td><nobr><b>staff</b></nobr></td>
     <td>
         
         <a href="../id/">ID</a>
         
     </td>
     <td>Yes</td>
-    <td></td>
+    <td>The ID of the <a href="../staff/">staff</a> to change. This must be a staff within the layout used by the containing system.</td>
 </tr>
 
 <tr>
-    <td><nobr><b>location</b></nobr></td>
+    <td><nobr><b>start</b></nobr></td>
     <td>
         
         <a href="../measure-rhythmic-position/">measure rhythmic position</a>
         
     </td>
     <td>Yes</td>
-    <td>The position of the layout change, with respect to the full document.</td>
+    <td>The position at which this change begins (inclusive). It must be within the containing system.</td>
 </tr>
 
 
@@ -113,7 +140,7 @@
 
 <ul>
 
-<li><a href="../system/">system</a>: "layoutChanges"</li>
+<li><a href="../system/">system</a>: "staffChanges"</li>
 
 </ul>
 

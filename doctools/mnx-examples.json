@@ -647,6 +647,32 @@
             "featured": false
         },
         {
+            "slug": "instrument-doubling",
+            "name": "Instrument doubling",
+            "blurb": [
+                "The second flutist doubles on piccolo. Flute 2 and Piccolo are separate parts, and a performer says they're played by one person. Its instrument change says the performer switches to piccolo at measure 3, and guarantees that only one of the two parts has content at a time.",
+                "",
+                "In the score, a staff change routes the piccolo part onto the Flute 2 staff from measure 3."
+            ],
+            "documentPath": "examples/json/instrument-doubling.json",
+            "imagePath": "examples/instrument-doubling.png",
+            "featured": false
+        },
+        {
+            "slug": "multi-percussion",
+            "name": "Multi-percussion",
+            "blurb": [
+                "Two percussionists, each encoded as a performer.",
+                "",
+                "Percussion 1 plays one instrument at a time: timpani, then snare drum from measure 2. Its performer has an instrument change, and the score shows both instruments on one staff by way of a staff change. The staff is labeled with a label ref whose target is the performer, so it shows \"Percussion 1\".",
+                "",
+                "Percussion 2 plays vibraphone and woodblocks at the same time. Its performer has no instrument changes, so the parts may overlap, and each part has its own staff, bracketed together."
+            ],
+            "documentPath": "examples/json/multi-percussion.json",
+            "imagePath": "examples/multi-percussion.png",
+            "featured": false
+        },
+        {
             "slug": "multimeasure-rests",
             "name": "Multimeasure rests",
             "blurb": [

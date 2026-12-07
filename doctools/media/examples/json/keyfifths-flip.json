@@ -52,20 +52,24 @@
         {
             "id": "bflat-flipat-5",
             "name": "in B♭ +5",
-            "transposition": {
-                "_x": {
-                    "mnxdocs": {
-                        "highlight": ["keyFifthsFlipAt"]
-                    }
-                },
-                "interval": {
-                    "halfSteps": 2,
-                    "staffDistance": 1
-                },
-                "keyFifthsFlipAt": 5
-            },
             "measures": [
                 {
+                    "transpositions": [
+                        {
+                            "transposition": {
+                                "_x": {
+                                    "mnxdocs": {
+                                        "highlight": ["keyFifthsFlipAt"]
+                                    }
+                                },
+                                "interval": {
+                                    "halfSteps": 2,
+                                    "staffDistance": 1
+                                },
+                                "keyFifthsFlipAt": 5
+                            }
+                        }
+                    ],
                     "clefs": [
                         {
                             "clef": {
@@ -87,20 +91,24 @@
         {
             "id": "bflat-flipat-7",
             "name": "in B♭ +7",
-            "transposition": {
-                "_x": {
-                    "mnxdocs": {
-                        "highlight": ["keyFifthsFlipAt"]
-                    }
-                },
-                "interval": {
-                    "halfSteps": 2,
-                    "staffDistance": 1
-                },
-                "keyFifthsFlipAt": 7
-            },
             "measures": [
                 {
+                    "transpositions": [
+                        {
+                            "transposition": {
+                                "_x": {
+                                    "mnxdocs": {
+                                        "highlight": ["keyFifthsFlipAt"]
+                                    }
+                                },
+                                "interval": {
+                                    "halfSteps": 2,
+                                    "staffDistance": 1
+                                },
+                                "keyFifthsFlipAt": 7
+                            }
+                        }
+                    ],
                     "clefs": [
                         {
                             "clef": {
@@ -122,20 +130,24 @@
         {
             "id": "bflat-flipat-8",
             "name": "in B♭ +8",
-            "transposition": {
-                "_x": {
-                    "mnxdocs": {
-                        "highlight": ["keyFifthsFlipAt"]
-                    }
-                },
-                "interval": {
-                    "halfSteps": 2,
-                    "staffDistance": 1
-                },
-                "keyFifthsFlipAt": 8
-            },
             "measures": [
                 {
+                    "transpositions": [
+                        {
+                            "transposition": {
+                                "_x": {
+                                    "mnxdocs": {
+                                        "highlight": ["keyFifthsFlipAt"]
+                                    }
+                                },
+                                "interval": {
+                                    "halfSteps": 2,
+                                    "staffDistance": 1
+                                },
+                                "keyFifthsFlipAt": 8
+                            }
+                        }
+                    ],
                     "clefs": [
                         {
                             "clef": {

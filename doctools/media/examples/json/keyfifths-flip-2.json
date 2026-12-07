@@ -48,20 +48,24 @@
         {
             "id": "eflat-flipat-7",
             "name": "in E♭ +7",
-            "transposition": {
-                "_x": {
-                    "mnxdocs": {
-                        "highlight": ["keyFifthsFlipAt"]
-                    }
-                },
-                "interval": {
-                    "halfSteps": 9,
-                    "staffDistance": 5
-                },
-                "keyFifthsFlipAt": 7
-            },
             "measures": [
                 {
+                    "transpositions": [
+                        {
+                            "transposition": {
+                                "_x": {
+                                    "mnxdocs": {
+                                        "highlight": ["keyFifthsFlipAt"]
+                                    }
+                                },
+                                "interval": {
+                                    "halfSteps": 9,
+                                    "staffDistance": 5
+                                },
+                                "keyFifthsFlipAt": 7
+                            }
+                        }
+                    ],
                     "sequences": [],
                     "clefs": [
                         {
@@ -79,21 +83,25 @@
             ]
         },
         {
-            "_x": {
-                "mnxdocs": {
-                    "highlight": ["transposition"]
-                }
-            },
             "id": "eflat-flipat-none",
             "name": "in E♭ (no flip)",
-            "transposition": {
-                "interval": {
-                    "halfSteps": 9,
-                    "staffDistance": 5
-                }
-            },
             "measures": [
                 {
+                    "_x": {
+                        "mnxdocs": {
+                            "highlight": ["transpositions"]
+                        }
+                    },
+                    "transpositions": [
+                        {
+                            "transposition": {
+                                "interval": {
+                                    "halfSteps": 9,
+                                    "staffDistance": 5
+                                }
+                            }
+                        }
+                    ],
                     "sequences": [],
                     "clefs": [
                         {

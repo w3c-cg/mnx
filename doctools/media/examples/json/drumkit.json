@@ -1,0 +1,172 @@
+{
+  "mnx": {"version": 1},
+  "global": {
+    "measures": [
+      {"time": {"count": 4, "unit": 4}}
+    ]
+  },
+  "parts": [
+    {
+      "_x": {
+        "mnxdocs": {
+          "highlight": ["kit"]
+        }
+      },
+
+      "kit": {
+        "rideCymbal": {"staffPosition": 4},
+        "kick": {"staffPosition": -3},
+        "snare": {"staffPosition": 1}
+      },
+      "measures": [
+        {
+          "clefs": [
+            {"clef": {"sign": "P", "staffPosition": 0}}
+          ],
+          "sequences": [
+            {
+              "content": [
+                {
+                  "_x": {
+                    "mnxdocs": {
+                      "highlight": ["kitNotes"]
+                    }
+                  },
+                  "duration": {"base": "eighth"},
+                  "kitNotes": [
+                    {"kitComponent": "rideCymbal"}
+                  ]
+                },
+                {
+                  "_x": {
+                    "mnxdocs": {
+                      "highlight": ["kitNotes"]
+                    }
+                  },
+                  "duration": {"base": "eighth"},
+                  "kitNotes": [
+                    {"kitComponent": "rideCymbal"}
+                  ]
+                },
+                {
+                  "_x": {
+                    "mnxdocs": {
+                      "highlight": ["kitNotes"]
+                    }
+                  },
+                  "duration": {"base": "eighth"},
+                  "kitNotes": [
+                    {"kitComponent": "rideCymbal"}
+                  ]
+                },
+                {
+                  "_x": {
+                    "mnxdocs": {
+                      "highlight": ["kitNotes"]
+                    }
+                  },
+                  "duration": {"base": "eighth"},
+                  "kitNotes": [
+                    {"kitComponent": "rideCymbal"}
+                  ]
+                },
+                {
+                  "_x": {
+                    "mnxdocs": {
+                      "highlight": ["kitNotes"]
+                    }
+                  },
+                  "duration": {"base": "eighth"},
+                  "kitNotes": [
+                    {"kitComponent": "rideCymbal"}
+                  ]
+                },
+                {
+                  "_x": {
+                    "mnxdocs": {
+                      "highlight": ["kitNotes"]
+                    }
+                  },
+                  "duration": {"base": "eighth"},
+                  "kitNotes": [
+                    {"kitComponent": "rideCymbal"}
+                  ]
+                },
+                {
+                  "_x": {
+                    "mnxdocs": {
+                      "highlight": ["kitNotes"]
+                    }
+                  },
+                  "duration": {"base": "eighth"},
+                  "kitNotes": [
+                    {"kitComponent": "rideCymbal"}
+                  ]
+                },
+                {
+                  "_x": {
+                    "mnxdocs": {
+                      "highlight": ["kitNotes"]
+                    }
+                  },
+                  "duration": {"base": "eighth"},
+                  "kitNotes": [
+                    {"kitComponent": "rideCymbal"}
+                  ]
+                }
+              ]
+            },
+            {
+              "content": [
+                {
+                  "_x": {
+                    "mnxdocs": {
+                      "highlight": ["kitNotes"]
+                    }
+                  },
+                  "duration": {"base": "quarter"},
+                  "kitNotes": [
+                    {"kitComponent": "kick"}
+                  ]
+                },
+                {
+                  "_x": {
+                    "mnxdocs": {
+                      "highlight": ["kitNotes"]
+                    }
+                  },
+                  "duration": {"base": "quarter"},
+                  "kitNotes": [
+                    {"kitComponent": "snare"}
+                  ]
+                },
+                {
+                  "_x": {
+                    "mnxdocs": {
+                      "highlight": ["kitNotes"]
+                    }
+                  },
+                  "duration": {"base": "quarter"},
+                  "kitNotes": [
+                    {"kitComponent": "kick"}
+                  ]
+                },
+                {
+                  "_x": {
+                    "mnxdocs": {
+                      "highlight": ["kitNotes"]
+                    }
+                  },
+                  "duration": {"base": "quarter"},
+                  "kitNotes": [
+                    {"kitComponent": "snare"}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

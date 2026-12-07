@@ -74,6 +74,16 @@
                     ],
                     "required": true
                 },
+                "performers": {
+                    "items": [
+                        "performer"
+                    ],
+                    "description": [
+                        "An optional list of performers, each of whom plays more than one part — for example, a flutist doubling piccolo, or a percussionist playing several instruments.",
+                        "",
+                        "This is only needed when one person plays two or more parts."
+                    ]
+                },
                 "scores": {
                     "items": [
                         "score"
@@ -278,7 +288,98 @@
                 }
             },
             "description": [
-                "<p>The part object represents a set of measures which describe a single part within the score — generally corresponding to a single instrument. The sequence of measures must match the measures found in the <a href=\"../global/\">global data object</a>.</p>"
+                "<p>The part object represents a set of measures which describe a single part within the score — generally corresponding to a single instrument. The sequence of measures must match the measures found in the <a href=\"../global/\">global data object</a>.</p>",
+                "",
+                "<p>When one person plays several parts (for example, a flutist doubling piccolo), those parts can be grouped with a <a href=\"../performer/\">performer</a>.</p>"
+            ]
+        },
+        "performer": {
+            "kind": "dict",
+            "properties": {
+                "instrumentChanges": {
+                    "items": [
+                        "instrument-change"
+                    ],
+                    "extraJSONSchema": {
+                        "minItems": 2
+                    },
+                    "description": [
+                        "Which of this performer's parts is active, and where the performer switches from one to another, in order.",
+                        "",
+                        "If provided, at least two instrument changes must be specified. The first instrument change must occur at the beginning of the piece, and it says which part the performer starts with. Later instrument changes must be after the previously active part's last note event and on or before the new part's first note event. Each instrument change must be later than the previous one.",
+                        "",
+                        "If instrument changes are provided, the encoding software guarantees the following:",
+                        "",
+                        "1. At any point in time, only the active part has content other than rests. This includes dynamics, text and other part measure content.",
+                        "",
+                        "2. Each part has content only within its own active ranges, as given by these instrument changes.",
+                        "",
+                        "Consuming software can rely on this guarantee, for example to represent the performer as a single staff with instrument changes. The parts may have different numbers of staves. How these combine is left to consuming software.",
+                        "",
+                        "If instrument changes are not provided, the performer's parts may sound at the same time (as in a multi-percussion setup), and consuming software should generally give each part its own staff or staves."
+                    ]
+                },
+                "name": {
+                    "type": "string",
+                    "description": [
+                        "An optional name for this performer, such as \"Flute 2 / Piccolo\" or \"Percussion 1\". Notation software might use this, for example, as the title of the performer's extracted part."
+                    ]
+                },
+                "parts": {
+                    "items": [
+                        "id"
+                    ],
+                    "required": true,
+                    "extraJSONSchema": {
+                        "minItems": 2,
+                        "uniqueItems": true
+                    },
+                    "description": [
+                        "The IDs of the <a href=\"../part/\">parts</a> this performer plays, in any order, with at least two parts and no duplicates. Each part corresponds to one instrument.",
+                        "",
+                        "A part may belong to at most one performer."
+                    ]
+                },
+                "shortName": {
+                    "type": "string",
+                    "description": [
+                        "An optional abbreviated name for this performer, such as \"Perc. 1\"."
+                    ]
+                }
+            },
+            "description": [
+                "<p>The performer object lists several <a href=\"../part/\">parts</a> performed by a single person — for example, a flutist doubling piccolo, a saxophonist doubling clarinet and flute, or a percussionist playing several instruments. Each part is a single instrument, with its own measures, name, kit and staves.</p>",
+                "",
+                "<p>If the performer object has \"instrumentChanges\", it plays one instrument at a time. Otherwise, its parts may sound at the same time.</p>",
+                "",
+                "<p>Unpitched instruments played at the same time may be encoded either as a single part with a <a href=\"../kit/\">kit</a> or as separate parts grouped with a performer. This is a choice of notation style, and either approach is valid. Unpitched parts using kits may be combined with other pitched or unpitched instrument parts in a single performer object.</p>",
+                "",
+                "<p>Performers do not affect layouts. To show a performer's parts on a single staff, a layout can use <a href=\"../staff-change/\">staff changes</a> to route the active part onto that staff.</p>"
+            ]
+        },
+        "instrument-change": {
+            "title": "instrument change",
+            "kind": "dict",
+            "properties": {
+                "location": {
+                    "type": "measure-rhythmic-position",
+                    "required": true,
+                    "description": [
+                        "The position at which the change takes effect. See the <a href=\"../performer/\">performer</a>'s \"instrumentChanges\" for where instrument changes may occur."
+                    ]
+                },
+                "part": {
+                    "type": "id",
+                    "required": true,
+                    "description": [
+                        "The ID of the <a href=\"../part/\">part</a> that becomes active. It must be one of the performer's \"parts\"."
+                    ]
+                }
+            },
+            "description": [
+                "<p>The instrument change object marks the point at which a <a href=\"../performer/\">performer</a> starts playing one of its parts.</p>",
+                "",
+                "<p>Any visible text associated with the change, such as \"Muta in Picc.\" or \"To Piccolo\", should be encoded as ordinary part measure text.</p>"
             ]
         },
         "part-name": {
@@ -1565,7 +1666,7 @@
                 "labelRef": {
                     "type": "label-ref",
                     "description": [
-                        "An optional name for this group of staves, expressed as a reference to a part instead of a hard-coded label. By using this instead of the \"label\" attribute, you can avoid needing to duplicate a part's name in an MNX document.",
+                        "An optional name for this group of staves, expressed as a reference to a part or performer instead of a hard-coded label. By using this instead of the \"label\" attribute, you can avoid needing to duplicate a part's or performer's name in an MNX document.",
                         "",
                         "If provided, the referenced name should be rendered to the left of the staff group. We recommend always encoding its \"target\" attribute."
                     ]
@@ -1618,7 +1719,7 @@
                 "target": {
                     "type": "id",
                     "description": [
-                        "The ID of the <a href=\"../part/\">part</a> whose name is displayed.",
+                        "The ID of the <a href=\"../part/\">part</a> or <a href=\"../performer/\">performer</a> whose name is displayed.",
                         "",
                         "If this is omitted on a <a href=\"../staff-source/\">staff source</a>, consuming software should use the source's own part. If omitted on a <a href=\"../staff/\">staff</a>, software should use the part of the staff's first source. If omitted on a <a href=\"../staff-group/\">staff group</a>, software should determine the target according to its own algorithm.",
                         "",
@@ -1627,7 +1728,7 @@
                 }
             },
             "description": [
-                "<p>The label ref object displays a part's name or shortName as the label for a <a href=\"../staff/\">staff</a>, <a href=\"../staff-source/\">staff source</a> or <a href=\"../staff-group/\">staff group</a>, so the name doesn't need to be duplicated in the layout.</p>",
+                "<p>The label ref object displays a part's or performer's name or shortName as the label for a <a href=\"../staff/\">staff</a>, <a href=\"../staff-source/\">staff source</a> or <a href=\"../staff-group/\">staff group</a>, so the name doesn't need to be duplicated in the layout.</p>",
                 "",
                 "<p>As with the \"label\" attribute of <a href=\"../staff/\">staff</a>, <a href=\"../staff-group/\">staff group</a> and <a href=\"../staff-source/\">staff source</a>, any label ref that is provided should be displayed, and consuming software is responsible for deciding how best to position it.</p>"
             ]
@@ -1637,13 +1738,13 @@
             "kind": "string",
             "values": {
                 "auto": [
-                    "Consuming software should choose between the part's \"name\" and \"shortName\" according to its own algorithm. Typically the \"name\" is used on the first system and the \"shortName\" on subsequent systems."
+                    "Consuming software should choose between the target's \"name\" and \"shortName\" according to its own algorithm. Typically the \"name\" is used on the first system and the \"shortName\" on subsequent systems."
                 ],
                 "name": [
-                    "Use the <a href=\"../part/\">part</a>'s \"name\" attribute."
+                    "Use the \"name\" attribute of the target <a href=\"../part/\">part</a> or <a href=\"../performer/\">performer</a>."
                 ],
                 "shortName": [
-                    "Use the <a href=\"../part/\">part</a>'s \"shortName\" attribute."
+                    "Use the \"shortName\" attribute of the target <a href=\"../part/\">part</a> or <a href=\"../performer/\">performer</a>."
                 ]
             }
         },

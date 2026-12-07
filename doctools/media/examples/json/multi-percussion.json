@@ -1,0 +1,152 @@
+{
+  "mnx": {"version": 1},
+  "global": {
+    "measures": [
+      {"id": "m1", "time": {"count": 4, "unit": 4}},
+      {"id": "m2"}
+    ]
+  },
+  "parts": [
+    {
+      "id": "timp",
+      "name": "Timpani",
+      "measures": [
+        {
+          "clefs": [{"clef": {"sign": "F", "staffPosition": 2}}],
+          "sequences": [{"content": [
+            {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "C", "octave": 3}}]},
+            {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "G", "octave": 2}}]},
+            {"duration": {"base": "half"}, "notes": [{"pitch": {"step": "C", "octave": 3}}]}
+          ]}]
+        },
+        {"sequences": [{"content": [], "fullMeasure": {"visualDuration": {"base": "whole"}}}]}
+      ]
+    },
+    {
+      "id": "snare",
+      "name": "Snare Drum",
+      "kit": {
+        "snareDrum": {"name": "Snare drum", "staffPosition": 3}
+      },
+      "measures": [
+        {
+          "clefs": [{"clef": {"sign": "P", "staffPosition": 0}}],
+          "sequences": [{"content": [], "fullMeasure": {"visualDuration": {"base": "whole"}}}]
+        },
+        {"sequences": [{"content": [
+          {"duration": {"base": "quarter"}, "kitNotes": [{"kitComponent": "snareDrum"}]},
+          {"duration": {"base": "quarter"}, "kitNotes": [{"kitComponent": "snareDrum"}]},
+          {"duration": {"base": "half"}, "kitNotes": [{"kitComponent": "snareDrum"}]}
+        ]}]}
+      ]
+    },
+    {
+      "id": "vib",
+      "name": "Vibraphone",
+      "measures": [
+        {
+          "clefs": [{"clef": {"sign": "G", "staffPosition": -2}}],
+          "sequences": [{"content": [
+            {"duration": {"base": "half"}, "notes": [{"pitch": {"step": "E", "octave": 5}}, {"pitch": {"step": "G", "octave": 5}}]},
+            {"duration": {"base": "half"}, "notes": [{"pitch": {"step": "D", "octave": 5}}, {"pitch": {"step": "F", "octave": 5}}]}
+          ]}]
+        },
+        {"sequences": [{"content": [
+          {"duration": {"base": "whole"}, "notes": [{"pitch": {"step": "C", "octave": 5}}, {"pitch": {"step": "E", "octave": 5}}]}
+        ]}]}
+      ]
+    },
+    {
+      "id": "woodblocks",
+      "name": "Woodblocks",
+      "kit": {
+        "highBlock": {"name": "High woodblock", "staffPosition": 1},
+        "lowBlock": {"name": "Low woodblock", "staffPosition": -1}
+      },
+      "measures": [
+        {
+          "clefs": [{"clef": {"sign": "P", "staffPosition": 0}}],
+          "sequences": [{"content": [
+            {"duration": {"base": "quarter"}, "kitNotes": [{"kitComponent": "highBlock"}]},
+            {"duration": {"base": "quarter"}, "kitNotes": [{"kitComponent": "lowBlock"}]},
+            {"duration": {"base": "quarter"}, "kitNotes": [{"kitComponent": "highBlock"}]},
+            {"duration": {"base": "quarter"}, "kitNotes": [{"kitComponent": "lowBlock"}]}
+          ]}]
+        },
+        {"sequences": [{"content": [
+          {"duration": {"base": "half"}, "kitNotes": [{"kitComponent": "highBlock"}]},
+          {"duration": {"base": "half"}, "kitNotes": [{"kitComponent": "lowBlock"}]}
+        ]}]}
+      ]
+    }
+  ],
+  "performers": [
+    {
+      "_x": {"mnxdocs": {"highlight": ["parts", "instrumentChanges"]}},
+      "id": "perc1",
+      "name": "Percussion 1",
+      "parts": ["timp", "snare"],
+      "instrumentChanges": [
+        {"part": "timp", "location": {"measure": "m1", "position": {"fraction": [0, 1]}}},
+        {"part": "snare", "location": {"measure": "m2", "position": {"fraction": [0, 1]}}}
+      ]
+    },
+    {
+      "_x": {"mnxdocs": {"highlight": ["parts"]}},
+      "name": "Percussion 2",
+      "parts": ["vib", "woodblocks"]
+    }
+  ],
+  "layouts": [
+    {
+      "id": "percussion",
+      "content": [
+        {
+          "_x": {"mnxdocs": {"highlight": ["labelRef"]}},
+          "type": "staff",
+          "id": "perc1Staff",
+          "labelRef": {"ref": "name", "target": "perc1"},
+          "sources": [{"part": "timp"}]
+        },
+        {
+          "type": "group",
+          "symbol": "bracket",
+          "content": [
+            {
+              "type": "staff",
+              "labelRef": {"ref": "name"},
+              "sources": [{"part": "vib"}]
+            },
+            {
+              "type": "staff",
+              "labelRef": {"ref": "name"},
+              "sources": [{"part": "woodblocks"}]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scores": [
+    {
+      "name": "Score",
+      "layout": "percussion",
+      "pages": [
+        {
+          "systems": [
+            {
+              "measure": "m1",
+              "staffChanges": [
+                {
+                  "staff": "perc1Staff",
+                  "start": {"measure": "m2", "position": {"fraction": [0, 1]}},
+                  "sources": [{"part": "snare"}]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1145,7 +1145,7 @@
       ],
       "properties": {
         "kitComponent": {
-          "$ref": "#/$defs/id"
+          "$ref": "#/$defs/string"
         },
         "markings": {
           "$ref": "#/$defs/kit-note-markings"
@@ -3222,7 +3222,7 @@
       "type": "string"
     }
   },
-  "$id": "https://w3c-cg.github.io/mnx/docs/mnx-schema.json/version/64",
+  "$id": "https://w3c-cg.github.io/mnx/docs/mnx-schema.json/version/65",
   "$ref": "#/$defs/root",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "An encoding of Common Western Music Notation.",

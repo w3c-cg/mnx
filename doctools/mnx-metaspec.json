@@ -1677,7 +1677,7 @@
                 "staff": {
                     "type": "staff-number",
                     "description": [
-                        "Optional staff within the given part. This allows you to choose which staff to use from a multi-staff part."
+                        "In a multi-staff part, this specifies which staff the source draws its notes from. If unspecified, this should be interpreted as 1."
                     ]
                 },
                 "stem": {
@@ -1693,12 +1693,12 @@
                         "",
                         "This is useful for complex orchestral scores, where individual parts are sometimes placed on multiple staves but sometimes placed on a single staff.",
                         "",
-                        "If this is not provided, the layout will use all the notation data from the part (i.e., applying no filter)."
+                        "If this is not provided, the layout will use all the notation data from the selected staff of the part (i.e., applying no voice filter)."
                     ]
                 }
             },
             "description": [
-                "<p>The staff source object is the way to specify which <a href=\"../part/\">parts</a> are included in a given <a href=\"../system-layout/\">layout</a>. You can optionally target a specific voice or staff (for multi-voice parts).</p>"
+                "<p>The staff source object is the way to specify which <a href=\"../part/\">parts</a> are included in a given <a href=\"../system-layout/\">layout</a>. You can optionally target a specific staff (for multi-staff parts) or voice (for multi-voice parts).</p>"
             ]
         },
         "stem-direction": {

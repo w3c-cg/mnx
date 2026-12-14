@@ -1,2 +1,2 @@
-django==5.2.16
+django==5.2.20
 jsonschema>=4.0.0

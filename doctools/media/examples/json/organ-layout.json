@@ -187,7 +187,7 @@
                 "staff": "organMiddle",
                 "start": {"measure": "m1", "position": {"fraction": [3, 8]}},
                 "sources": [
-                  {"part": "organ", "voice": "Hauptwerk"}
+                  {"part": "organ", "staff": 2, "voice": "Hauptwerk"}
                 ]
               }
             ]},
@@ -204,7 +204,7 @@
                 "staff": "organMiddle",
                 "start": {"measure": "m6", "position": {"fraction": [0, 1]}},
                 "sources": [
-                  {"part": "organ", "voice": "Hauptwerk"}
+                  {"part": "organ", "staff": 2, "voice": "Hauptwerk"}
                 ]
               }
             ]}

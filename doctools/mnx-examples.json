@@ -887,6 +887,18 @@
             "documentPath": "examples/json/tablature.json",
             "imagePath": "examples/tablature.png",
             "featured": false
+        },
+        {
+            "slug": "drumkit",
+            "name": "Drum kit",
+            "blurb": [
+                "In percussion music, a part encodes a \"kit,\" which defines all of the percussion sounds used in the music, with their associated staff position. Each of these is called a \"kit component.\" This example has three kit components: ride cymbal, kick and snare.",
+                "",
+                "In the sequence data, instead of using \"note\" objects, percussion music uses \"kitNotes.\" These simply specify which kit component they're using."
+            ],
+            "documentPath": "examples/json/drumkit.json",
+            "imagePath": "examples/drumkit.png",
+            "featured": false
         }
     ]
 }

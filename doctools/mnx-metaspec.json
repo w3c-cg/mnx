@@ -1,5 +1,5 @@
 {
-    "version": 64,
+    "version": 65,
     "format": {
         "name": "MNX",
         "slug": "mnx"
@@ -3321,10 +3321,10 @@
             "kind": "dict",
             "properties": {
                 "kitComponent": {
-                    "type": "id",
+                    "type": "string",
                     "required": true,
                     "description": [
-                        "The ID of this note's <a href=\"../kit-component/\">kit component</a>."
+                        "The <a href=\"../kit-component/\">kit component</a> to use for this kit note, as identified by the string key in the part's <a href=\"../part/\">kit</a>."
                     ]
                 },
                 "markings": {

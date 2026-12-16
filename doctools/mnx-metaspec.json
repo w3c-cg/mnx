@@ -337,7 +337,7 @@
                     "description": [
                         "The IDs of the <a href=\"../part/\">parts</a> this performer plays, in any order, with at least two parts and no duplicates. Each part corresponds to one instrument.",
                         "",
-                        "A part may belong to at most one performer."
+                        "A part may belong to more than one performer, for example a marimba shared by two percussionists. However, a part that belongs to a performer with \"instrumentChanges\" must not belong to any other performer."
                     ]
                 },
                 "shortName": {

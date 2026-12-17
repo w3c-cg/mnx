@@ -1620,7 +1620,7 @@
                     "description": [
                         "The ID of the <a href=\"../part/\">part</a> whose name is displayed.",
                         "",
-                        "If this is omitted on a <a href=\"../staff-source/\">staff source</a>, consuming software should use the source's own part. If omitted on a <a href=\"../staff/\">staff</a>, software should use the part of the staff's first source. If omitted on a <a href=\"../staff-group/\">staff group</a>, software should determine the target according to its own algorithm.",
+                        "If this is omitted on a <a href=\"../staff-source/\">staff source</a>, consuming software should use the source's own part. If omitted on a <a href=\"../staff/\">staff</a>, software should use the part of the staff's primary staff source. If omitted on a <a href=\"../staff-group/\">staff group</a>, software should determine the target according to its own algorithm.",
                         "",
                         "We recommend always supplying the target for staff group objects."
                     ]
@@ -1678,6 +1678,18 @@
                     "type": "staff-number",
                     "description": [
                         "In a multi-staff part, this specifies which staff the source draws its notes from. If unspecified, this should be interpreted as 1."
+                    ]
+                },
+                "primary": {
+                    "type": "boolean",
+                    "description": [
+                        "Whether this is the primary source of the <a href=\"../staff/\">staff</a> that contains it. The primary source supplies the staff's clefs, staff configs, string configs and transposition, taken from this source's part and its \"staff\" number. The transposition includes how key signatures are written in transposed scores and the part's \"prefersWrittenPitches\" setting.",
+                        "",
+                        "At most one source of a staff may have this set to true. If none does, the first source is the primary source. If no other source sets \"primary\" to true, the first source must not explicitly set \"primary\" to false.",
+                        "",
+                        "We recommend never setting \"primary\" to false. Omit it instead.",
+                        "",
+                        "If not provided, the default value is false."
                     ]
                 },
                 "stem": {
@@ -1761,10 +1773,19 @@
                         "staff-source"
                     ],
                     "extraJSONSchema": {
-                        "minItems": 1
+                        "minItems": 1,
+                        "contains": {"properties": {"primary": {"const": true}}, "required": ["primary"]},
+                        "minContains": 0,
+                        "maxContains": 1,
+                        "if": {"not": {"contains": {"properties": {"primary": {"const": true}}, "required": ["primary"]}}},
+                        "then": {
+                            "prefixItems": [{"not": {"properties": {"primary": {"const": false}}, "required": ["primary"]}}]
+                        }
                     },
                     "description": [
-                        "The staff sources to use for this staff within the range of this change. These replace the staff's \"sources\" from the layout."
+                        "The staff sources to use for this staff within the range of this change. These replace the staff's \"sources\" from the layout and follow the same rules. In particular, at most one source may have \"primary\": true, and if none does, the first source is the primary source.",
+                        "",
+                        "If the primary source gives the staff a different clef, staff config, string config or transposition where this change starts or ends, consuming software shows that change at that position (for example, as a clef change)."
                     ]
                 },
                 "staff": {
@@ -2000,7 +2021,7 @@
                 "labelRef": {
                     "type": "label-ref",
                     "description": [
-                        "If provided, the referenced name should be rendered to the left of the staff. If its \"target\" is omitted, consuming software should use the part from this staff's first source.",
+                        "If provided, the referenced name should be rendered to the left of the staff. If its \"target\" is omitted, consuming software should use the part of this staff's primary staff source.",
                         "",
                         "By using this instead of the \"label\" attribute, you can avoid needing to duplicate a part's name in an MNX document."
                     ]
@@ -2009,7 +2030,23 @@
                     "items": [
                         "staff-source"
                     ],
-                    "required": true
+                    "required": true,
+                    "extraJSONSchema": {
+                        "contains": {"properties": {"primary": {"const": true}}, "required": ["primary"]},
+                        "minContains": 0,
+                        "maxContains": 1,
+                        "if": {"not": {"contains": {"properties": {"primary": {"const": true}}, "required": ["primary"]}}},
+                        "then": {
+                            "prefixItems": [{"not": {"properties": {"primary": {"const": false}}, "required": ["primary"]}}]
+                        }
+                    },
+                    "description": [
+                        "The sources whose notation is displayed on this staff. At most one source may have \"primary\": true. If none does, the first source is the primary source.",
+                        "",
+                        "Notes from every source are written using the staff's clefs, staff configs, string configs and transposition, which the primary source supplies, rather than their own part's. For example, when a B-flat clarinet source shares a staff with a non-transposing primary source, the clarinet's notes are written at concert pitch.",
+                        "",
+                        "Each source's dynamics are written. A source with a \"voice\" filter supplies the dynamics that specify its voice and the dynamics that specify no voice. When more than one source supplies the same dynamic object (the same location in the document), consuming software may show it once. Separate dynamic objects with the same value are each written."
+                    ]
                 },
                 "symbol": {
                     "type": "staff-symbol",

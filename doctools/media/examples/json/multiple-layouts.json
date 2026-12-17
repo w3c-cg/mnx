@@ -351,7 +351,7 @@
               "label": "TB",
               "sources": [
                 {"part": "tenor", "stem": "up"},
-                {"part": "bass", "stem": "down"}
+                {"part": "bass", "primary": true, "stem": "down"}
               ]
             }
           ]
@@ -385,7 +385,7 @@
               "label": "TB",
               "sources": [
                 {"part": "tenor"},
-                {"part": "bass"}
+                {"part": "bass", "primary": true}
               ]
             }
           ]
@@ -433,7 +433,7 @@
                   "start": {"measure": "m2", "position": {"fraction": [0, 1]}},
                   "sources": [
                     {"part": "tenor", "stem": "up"},
-                    {"part": "bass", "stem": "down"}
+                    {"part": "bass", "primary": true, "stem": "down"}
                   ]
                 }
               ]

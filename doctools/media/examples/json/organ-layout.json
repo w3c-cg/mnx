@@ -16,7 +16,9 @@
       "measures": [
         {
           "clefs": [
-            {"clef": {"sign": "G", "staffPosition": -2}}
+            {"clef": {"sign": "G", "staffPosition": -2}, "staff": 1},
+            {"clef": {"sign": "F", "staffPosition": 2}, "staff": 2},
+            {"clef": {"sign": "F", "staffPosition": 2}, "staff": 3}
           ],
           "sequences": [
             {
@@ -101,12 +103,8 @@
             {
               "staff": 2,
               "voice": "Hauptwerk",
-              "content": [
-                {
-                  "duration": {"base": "half", "dots": 1},
-                  "rest": {}
-                }
-              ]
+              "content": [],
+              "fullMeasure": {}
             },
             {
               "staff": 3,
@@ -115,7 +113,7 @@
                 {
                   "duration": {"base": "half", "dots": 1},
                   "notes": [
-                    {"pitch": {"step": "E", "octave": 3, "alter": -1}, "ties": [{"target": "pedNote2"}]}
+                    {"pitch": {"step": "E", "octave": 3, "alter": -1}}
                   ]
                 }
               ]
@@ -186,23 +184,6 @@
               {
                 "staff": "organMiddle",
                 "start": {"measure": "m1", "position": {"fraction": [3, 8]}},
-                "sources": [
-                  {"part": "organ", "staff": 2, "voice": "Hauptwerk"}
-                ]
-              }
-            ]},
-            {"_x": {"mnxdocs": {"highlight": ["staffChanges"]}}, "layout": "organ3Staff", "measure": "m6", "staffChanges": [
-              {
-                "staff": "organUpper",
-                "start": {"measure": "m6", "position": {"fraction": [0, 1]}},
-                "sources": [
-                  {"part": "organ", "voice": "Main", "stem": "up"},
-                  {"part": "organ", "voice": "Oberwerk", "stem": "down"}
-                ]
-              },
-              {
-                "staff": "organMiddle",
-                "start": {"measure": "m6", "position": {"fraction": [0, 1]}},
                 "sources": [
                   {"part": "organ", "staff": 2, "voice": "Hauptwerk"}
                 ]

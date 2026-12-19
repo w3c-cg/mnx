@@ -306,13 +306,13 @@
                     "description": [
                         "Which of this performer's parts is active, and where the performer switches from one to another, in order.",
                         "",
-                        "If provided, at least two instrument changes must be specified. The first instrument change must occur at the beginning of the piece, and it says which part the performer starts with. Later instrument changes must be after the previously active part's last note event and on or before the new part's first note event. Each instrument change must be later than the previous one.",
+                        "If provided, at least two instrument changes must be specified. The first instrument change must occur at the beginning of the piece, and it says which part the performer starts with. Each instrument change must be later than the previous one. A part may become active more than once. Each later instrument change must be at or after the end of the last note event in the active range it ends, and at or before the start of the first note event in the active range it begins. If a note event is in a tuplet, the entire tuplet must end at or before the instrument change.",
                         "",
                         "If instrument changes are provided, the encoding software guarantees the following:",
                         "",
-                        "1. At any point in time, only the active part has content other than rests. This includes dynamics, text and other part measure content.",
+                        "1. At any point in time, only the active part has content other than rests. This includes dynamics, text and other part measure content. Clefs, staff configs and string configs are exceptions. They may appear in any part at any time, because they establish the state in effect when the part becomes active.",
                         "",
-                        "2. Each part has content only within its own active ranges, as given by these instrument changes.",
+                        "2. Apart from rests and the exceptions above, each part has content only within its own active ranges, as given by these instrument changes.",
                         "",
                         "Consuming software can rely on this guarantee, for example to represent the performer as a single staff with instrument changes. The parts may have different numbers of staves. How these combine is left to consuming software.",
                         "",
@@ -354,7 +354,7 @@
                 "",
                 "<p>Unpitched instruments played at the same time may be encoded either as a single part with a <a href=\"../kit/\">kit</a> or as separate parts grouped with a performer. This is a choice of notation style, and either approach is valid. Unpitched parts using kits may be combined with other pitched or unpitched instrument parts in a single performer object.</p>",
                 "",
-                "<p>Performers do not affect layouts. To show a performer's parts on a single staff, a layout can use <a href=\"../staff-change/\">staff changes</a> to route the active part onto that staff.</p>"
+                "<p>Performers do not affect layouts. To show a performer's parts on a single staff, a <a href=\"../system/\">system</a> can use <a href=\"../staff-change/\">staff changes</a> to route the active part onto a staff of its layout.</p>"
             ]
         },
         "instrument-change": {

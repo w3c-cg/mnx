@@ -1021,6 +1021,27 @@
       ],
       "type": "object"
     },
+    "instrument-change": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/global-attrs"
+        }
+      ],
+      "properties": {
+        "location": {
+          "$ref": "#/$defs/measure-rhythmic-position"
+        },
+        "part": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "location",
+        "part"
+      ],
+      "type": "object",
+      "unevaluatedProperties": false
+    },
     "integer-signed": {
       "type": "integer"
     },
@@ -1973,6 +1994,41 @@
       "type": "object",
       "unevaluatedProperties": false
     },
+    "performer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/global-attrs"
+        }
+      ],
+      "properties": {
+        "instrumentChanges": {
+          "items": {
+            "$ref": "#/$defs/instrument-change"
+          },
+          "minItems": 2,
+          "type": "array"
+        },
+        "name": {
+          "$ref": "#/$defs/string"
+        },
+        "parts": {
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 2,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "shortName": {
+          "$ref": "#/$defs/string"
+        }
+      },
+      "required": [
+        "parts"
+      ],
+      "type": "object",
+      "unevaluatedProperties": false
+    },
     "pitch": {
       "allOf": [
         {
@@ -2215,6 +2271,12 @@
         "parts": {
           "items": {
             "$ref": "#/$defs/part"
+          },
+          "type": "array"
+        },
+        "performers": {
+          "items": {
+            "$ref": "#/$defs/performer"
           },
           "type": "array"
         },
@@ -3222,7 +3284,7 @@
       "type": "string"
     }
   },
-  "$id": "https://w3c-cg.github.io/mnx/docs/mnx-schema.json/version/66",
+  "$id": "https://w3c-cg.github.io/mnx/docs/mnx-schema.json/version/67",
   "$ref": "#/$defs/root",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "An encoding of Common Western Music Notation.",

@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>The performer object | MNX specification</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../../../static/styles.css">
+
+</head>
+
+<body class="has-sidenav">
+<div class="topnav">
+    <button id="toggle" class="toggle">
+        <svg viewBox="0 0 100 80" width="16" height="16" fill="currentColor">
+          <rect width="100" height="20" rx="8"></rect>
+          <rect y="30" width="100" height="20" rx="8"></rect>
+          <rect y="60" width="100" height="20" rx="8"></rect>
+        </svg>
+    </button>
+    <a class="logo" href="../../../">
+        <span class="logo-text">MNX specification</span>
+    </a>
+</div>
+
+
+<div class="content">
+    <nav class="sidenav">
+        <ul>
+<li><a href="../../../">Home</a></li>
+<li><a href="../">Reference</a>
+    <ul>
+    <li><a href="../">Objects</a></li>
+    <li><a href="../../examples/">Example documents</a></li>
+    <li><a href="../../../mnx-schema.json">Raw JSON Schema</a></li>
+    </ul>
+</li>
+<li><a href="../../../comparisons/musicxml/">MNX and MusicXML</a></li>
+</ul>
+    </nav>
+    <main>
+    
+<p class="breadcrumb">
+    <a href="../../../">MNX specification</a> &gt;
+    <a href="../../">MNX reference</a> &gt;
+    <a href="../">Objects</a> &gt;
+    performer
+</p>
+
+<h1>The performer object</h1>
+
+<p><b>Type:</b> Dictionary</p>
+
+
+
+
+<p>The performer object lists several <a href="../part/">parts</a> performed by a single person — for example, a flutist doubling piccolo, a saxophonist doubling clarinet and flute, or a percussionist playing several instruments. Each part is a single instrument, with its own measures, name, kit and staves.</p>
+
+<p>If the performer object has "instrumentChanges", it plays one instrument at a time. Otherwise, its parts may sound at the same time.</p>
+
+<p>Unpitched instruments played at the same time may be encoded either as a single part with a <a href="../kit/">kit</a> or as separate parts grouped with a performer. This is a choice of notation style, and either approach is valid. Unpitched parts using kits may be combined with other pitched or unpitched instrument parts in a single performer object.</p>
+
+<p>Performers do not affect layouts. To show a performer's parts on a single staff, a <a href="../system/">system</a> can use <a href="../staff-change/">staff changes</a> to route the active part onto a staff of its layout.</p>
+
+
+
+<h2>Attributes</h2>
+
+<table>
+<thead>
+<tr>
+    <th>Name</th>
+    <th>Type</th>
+    <th>Required?</th>
+    <th>Description</th>
+</tr>
+</thead>
+
+
+<tr>
+    <td><nobr><b>instrumentChanges</b></nobr></td>
+    <td>
+        
+            An array of
+            
+            <a href="../instrument-change/">instrument change objects</a>
+            
+        
+    </td>
+    <td>No</td>
+    <td>Which of this performer's parts is active, and where the performer switches from one to another, in order.<br><br>If provided, at least two instrument changes must be specified. The first instrument change must occur at the beginning of the piece, and it says which part the performer starts with. Each instrument change must be later than the previous one. A part may become active more than once. Each later instrument change must be at or after the end of the last note event in the active range it ends, and at or before the start of the first note event in the active range it begins. If a note event is in a tuplet, the entire tuplet must end at or before the instrument change.<br><br>If instrument changes are provided, the encoding software guarantees the following:<br><br>1. At any point in time, only the active part has content other than rests. This includes dynamics, text and other part measure content. Clefs, staff configs and string configs are exceptions. They may appear in any part at any time, because they establish the state in effect when the part becomes active.<br><br>2. Apart from rests and the exceptions above, each part has content only within its own active ranges, as given by these instrument changes.<br><br>Consuming software can rely on this guarantee, for example to represent the performer as a single staff with instrument changes. The parts may have different numbers of staves. How these combine is left to consuming software.<br><br>If instrument changes are not provided, the performer's parts may sound at the same time (as in a multi-percussion setup), and consuming software should generally give each part its own staff or staves.</td>
+</tr>
+
+<tr>
+    <td><nobr><b>name</b></nobr></td>
+    <td>
+        
+        <a href="../string/">string</a>
+        
+    </td>
+    <td>No</td>
+    <td>An optional name for this performer, such as "Flute 2 / Piccolo" or "Percussion 1". Notation software might use this, for example, as the title of the performer's extracted part.</td>
+</tr>
+
+<tr>
+    <td><nobr><b>parts</b></nobr></td>
+    <td>
+        
+            An array of
+            
+            <a href="../id/">ID objects</a>
+            
+        
+    </td>
+    <td>Yes</td>
+    <td>The IDs of the <a href="../part/">parts</a> this performer plays, in any order, with at least two parts and no duplicates. Each part corresponds to one instrument.<br><br>A part may belong to more than one performer, for example a marimba shared by two percussionists. However, a part that belongs to a performer with "instrumentChanges" must not belong to any other performer.</td>
+</tr>
+
+<tr>
+    <td><nobr><b>shortName</b></nobr></td>
+    <td>
+        
+        <a href="../string/">string</a>
+        
+    </td>
+    <td>No</td>
+    <td>An optional abbreviated name for this performer, such as "Perc. 1".</td>
+</tr>
+
+
+</table>
+
+
+<p>Plus <a href="../global-attrs/">globally available attributes</a>:
+<b>_c</b>, <b>_x</b>, <b>id</b>
+</p>
+
+
+
+
+
+
+
+<h2>Parent objects</h2>
+
+<p>This object is used by the following parent objects:</p>
+
+<ul>
+
+<li><a href="../root/">__root__</a>: "performers"</li>
+
+</ul>
+
+
+
+
+<h2 id="examples">Examples</h2>
+
+<p>This object is used in the following examples:</p>
+<p>
+
+<nobr><a href="../../examples/instrument-doubling/">Instrument doubling</a></nobr>,
+
+<nobr><a href="../../examples/multi-percussion/">Multi-percussion</a></nobr>
+
+</p>
+
+
+
+    </main>
+</div>
+
+
+<script type="text/javascript" src="../../../static/global.js"></script>
+
+</body>
+</html>

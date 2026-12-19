@@ -1,0 +1,132 @@
+{
+  "mnx": {"version": 1},
+  "global": {
+    "measures": [
+      {"id": "m1", "time": {"count": 4, "unit": 4}},
+      {"id": "m2"},
+      {"id": "m3"},
+      {"id": "m4"}
+    ]
+  },
+  "parts": [
+    {
+      "id": "fl1",
+      "name": "Flute 1",
+      "measures": [
+        {
+          "clefs": [{"clef": {"sign": "G", "staffPosition": -2}}],
+          "sequences": [{"content": [
+            {"duration": {"base": "half"}, "notes": [{"pitch": {"step": "E", "octave": 5}}]},
+            {"duration": {"base": "half"}, "notes": [{"pitch": {"step": "D", "octave": 5}}]}
+          ]}]
+        },
+        {"sequences": [{"content": [
+          {"duration": {"base": "whole"}, "notes": [{"pitch": {"step": "C", "octave": 5}}]}
+        ]}]},
+        {"sequences": [{"content": [
+          {"duration": {"base": "half"}, "notes": [{"pitch": {"step": "G", "octave": 5}}]},
+          {"duration": {"base": "half"}, "notes": [{"pitch": {"step": "F", "octave": 5}}]}
+        ]}]},
+        {"sequences": [{"content": [
+          {"duration": {"base": "whole"}, "notes": [{"pitch": {"step": "E", "octave": 5}}]}
+        ]}]}
+      ]
+    },
+    {
+      "id": "fl2",
+      "name": "Flute 2",
+      "measures": [
+        {
+          "clefs": [{"clef": {"sign": "G", "staffPosition": -2}}],
+          "sequences": [{"content": [
+            {"duration": {"base": "half"}, "notes": [{"pitch": {"step": "C", "octave": 5}}]},
+            {"duration": {"base": "half"}, "notes": [{"pitch": {"step": "B", "octave": 4}}]}
+          ]}]
+        },
+        {"sequences": [{"content": [
+          {"duration": {"base": "whole"}, "notes": [{"pitch": {"step": "C", "octave": 5}}]}
+        ]}]},
+        {"sequences": [{"content": [], "fullMeasure": {"visualDuration": {"base": "whole"}}}]},
+        {"sequences": [{"content": [], "fullMeasure": {"visualDuration": {"base": "whole"}}}]}
+      ]
+    },
+    {
+      "id": "picc",
+      "name": "Piccolo",
+      "transposition": {"interval": {"staffDistance": -7, "halfSteps": -12}},
+      "measures": [
+        {
+          "clefs": [{"clef": {"sign": "G", "staffPosition": -2}}],
+          "sequences": [{"content": [], "fullMeasure": {"visualDuration": {"base": "whole"}}}]
+        },
+        {"sequences": [{"content": [], "fullMeasure": {"visualDuration": {"base": "whole"}}}]},
+        {"sequences": [{"content": [
+          {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "C", "octave": 6}}]},
+          {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "D", "octave": 6}}]},
+          {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "E", "octave": 6}}]},
+          {"duration": {"base": "quarter"}, "notes": [{"pitch": {"step": "F", "octave": 6}}]}
+        ]}]},
+        {"sequences": [{"content": [
+          {"duration": {"base": "whole"}, "notes": [{"pitch": {"step": "G", "octave": 6}}]}
+        ]}]}
+      ]
+    }
+  ],
+  "performers": [
+    {
+      "_x": {"mnxdocs": {"highlight": ["parts", "instrumentChanges"]}},
+      "name": "Flute 2 / Piccolo",
+      "parts": ["fl2", "picc"],
+      "instrumentChanges": [
+        {"part": "fl2", "location": {"measure": "m1", "position": {"fraction": [0, 1]}}},
+        {"part": "picc", "location": {"measure": "m3", "position": {"fraction": [0, 1]}}}
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "id": "flutes",
+      "content": [
+        {
+          "type": "group",
+          "symbol": "bracket",
+          "content": [
+            {
+              "type": "staff",
+              "labelRef": {"ref": "name"},
+              "sources": [{"part": "fl1"}]
+            },
+            {
+              "type": "staff",
+              "id": "fl2Staff",
+              "labelRef": {"ref": "name"},
+              "sources": [{"part": "fl2"}]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scores": [
+    {
+      "name": "Score",
+      "layout": "flutes",
+      "pages": [
+        {
+          "systems": [
+            {
+              "measure": "m1",
+              "staffChanges": [
+                {
+                  "staff": "fl2Staff",
+                  "start": {"measure": "m3", "position": {"fraction": [0, 1]}},
+                  "sources": [{"part": "picc", "labelRef": {"ref": "name"}}]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -54,7 +54,7 @@
 
 
 
-<p>The label ref object displays a part's name or shortName as the label for a <a href="../staff/">staff</a>, <a href="../staff-source/">staff source</a> or <a href="../staff-group/">staff group</a>, so the name doesn't need to be duplicated in the layout.</p>
+<p>The label ref object displays a part's or performer's name or shortName as the label for a <a href="../staff/">staff</a>, <a href="../staff-source/">staff source</a> or <a href="../staff-group/">staff group</a>, so the name doesn't need to be duplicated in the layout.</p>
 
 <p>As with the "label" attribute of <a href="../staff/">staff</a>, <a href="../staff-group/">staff group</a> and <a href="../staff-source/">staff source</a>, any label ref that is provided should be displayed, and consuming software is responsible for deciding how best to position it.</p>
 
@@ -92,7 +92,7 @@
         
     </td>
     <td>No</td>
-    <td>The ID of the <a href="../part/">part</a> whose name is displayed.<br><br>If this is omitted on a <a href="../staff-source/">staff source</a>, consuming software should use the source's own part. If omitted on a <a href="../staff/">staff</a>, software should use the part of the staff's first source. If omitted on a <a href="../staff-group/">staff group</a>, software should determine the target according to its own algorithm.<br><br>We recommend always supplying the target for staff group objects.</td>
+    <td>The ID of the <a href="../part/">part</a> or <a href="../performer/">performer</a> whose name is displayed.<br><br>If this is omitted on a <a href="../staff-source/">staff source</a>, consuming software should use the source's own part. If omitted on a <a href="../staff/">staff</a>, software should use the part of the staff's first source. If omitted on a <a href="../staff-group/">staff group</a>, software should determine the target according to its own algorithm.<br><br>We recommend always supplying the target for staff group objects.</td>
 </tr>
 
 
@@ -132,6 +132,10 @@
 <p>
 
 <nobr><a href="../../examples/bracket-square/">Bracket (square)</a></nobr>,
+
+<nobr><a href="../../examples/instrument-doubling/">Instrument doubling</a></nobr>,
+
+<nobr><a href="../../examples/multi-percussion/">Multi-percussion</a></nobr>,
 
 <nobr><a href="../../examples/multiple-layouts/">Multiple layouts</a></nobr>,
 

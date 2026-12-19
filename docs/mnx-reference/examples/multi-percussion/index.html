@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>MNX example: Multi-percussion | MNX specification</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="../../../static/styles.css">
+
+<style>
+.diff * { font-weight: bold; color: blue !important; }
+</style>
+
+</head>
+
+<body class="has-sidenav">
+<div class="topnav">
+    <button id="toggle" class="toggle">
+        <svg viewBox="0 0 100 80" width="16" height="16" fill="currentColor">
+          <rect width="100" height="20" rx="8"></rect>
+          <rect y="30" width="100" height="20" rx="8"></rect>
+          <rect y="60" width="100" height="20" rx="8"></rect>
+        </svg>
+    </button>
+    <a class="logo" href="../../../">
+        <span class="logo-text">MNX specification</span>
+    </a>
+</div>
+
+
+<div class="content">
+    <nav class="sidenav">
+        <ul>
+<li><a href="../../../">Home</a></li>
+<li><a href="../../objects/">Reference</a>
+    <ul>
+    <li><a href="../../objects/">Objects</a></li>
+    <li><a href="../">Example documents</a></li>
+    <li><a href="../../../mnx-schema.json">Raw JSON Schema</a></li>
+    </ul>
+</li>
+<li><a href="../../../comparisons/musicxml/">MNX and MusicXML</a></li>
+</ul>
+    </nav>
+    <main>
+    
+<p class="breadcrumb">
+    <a href="../../../">MNX specification</a> &gt;
+    <a href="../../">MNX reference</a> &gt;
+    <a href="../">Examples</a> &gt;
+    Multi-percussion
+</p>
+
+<h1>Multi-percussion</h1>
+
+
+<p><img src="../../../static/examples/multi-percussion.png"></p>
+
+
+
+<p>Two percussionists, each encoded as a performer.<br><br>Percussion 1 plays one instrument at a time: timpani, then snare drum from measure 2. Its performer has an instrument change, and the score shows both instruments on one staff via a staff change. The staff is labeled with a label ref whose target is the performer, so it shows &quot;Percussion 1&quot;.<br><br>Percussion 2 plays vibraphone and woodblocks at the same time. Its performer has no instrument changes, so the parts may overlap, and each part has its own staff, bracketed together.</p>
+
+
+
+
+<div class="xmlmarkup">{
+   <a class="tag" href="../../objects/root/">"mnx"</a>: {
+      <a class="tag" href="../../objects/mnx/">"version"</a>: <a class="tag" href="../../objects/version-number/">1</a>
+   },
+   <a class="tag" href="../../objects/root/">"global"</a>: {
+      <a class="tag" href="../../objects/global/">"measures"</a>: [
+         {
+            <a class="tag" href="../../objects/measure-global/">"id"</a>: <a class="tag" href="../../objects/id/">"m1"</a>,
+            <a class="tag" href="../../objects/measure-global/">"time"</a>: {
+               <a class="tag" href="../../objects/time/">"count"</a>: <a class="tag" href="../../objects/positive-integer/">4</a>,
+               <a class="tag" href="../../objects/time/">"unit"</a>: <a class="tag" href="../../objects/time-signature-unit/">4</a>
+            }
+         },
+         {
+            <a class="tag" href="../../objects/measure-global/">"id"</a>: <a class="tag" href="../../objects/id/">"m2"</a>
+         }
+      ]
+   },
+   <a class="tag" href="../../objects/root/">"layouts"</a>: [
+      {
+         <a class="tag" href="../../objects/system-layout/">"id"</a>: <a class="tag" href="../../objects/id/">"percussion"</a>,
+         <a class="tag" href="../../objects/system-layout/">"content"</a>: [
+            {
+               <a class="tag" href="../../objects/staff/">"id"</a>: <a class="tag" href="../../objects/id/">"perc1Staff"</a>,
+               <a class="tag" href="../../objects/staff/">"type"</a>: "staff",
+               <b class="markuphl"><a class="tag" href="../../objects/staff/">"labelRef"</a>:</b> <b class="markuphl">{</b>
+                  <b class="markuphl"><a class="tag" href="../../objects/label-ref/">"ref"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/label-ref-type/">"name"</a>,</b>
+                  <b class="markuphl"><a class="tag" href="../../objects/label-ref/">"target"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"perc1"</a></b>
+               <b class="markuphl">},</b>
+               <a class="tag" href="../../objects/staff/">"sources"</a>: [
+                  {
+                     <a class="tag" href="../../objects/staff-source/">"part"</a>: <a class="tag" href="../../objects/id/">"timp"</a>
+                  }
+               ]
+            },
+            {
+               <a class="tag" href="../../objects/staff-group/">"type"</a>: "group",
+               <a class="tag" href="../../objects/staff-group/">"content"</a>: [
+                  {
+                     <a class="tag" href="../../objects/staff/">"type"</a>: "staff",
+                     <a class="tag" href="../../objects/staff/">"labelRef"</a>: {
+                        <a class="tag" href="../../objects/label-ref/">"ref"</a>: <a class="tag" href="../../objects/label-ref-type/">"name"</a>
+                     },
+                     <a class="tag" href="../../objects/staff/">"sources"</a>: [
+                        {
+                           <a class="tag" href="../../objects/staff-source/">"part"</a>: <a class="tag" href="../../objects/id/">"vib"</a>
+                        }
+                     ]
+                  },
+                  {
+                     <a class="tag" href="../../objects/staff/">"type"</a>: "staff",
+                     <a class="tag" href="../../objects/staff/">"labelRef"</a>: {
+                        <a class="tag" href="../../objects/label-ref/">"ref"</a>: <a class="tag" href="../../objects/label-ref-type/">"name"</a>
+                     },
+                     <a class="tag" href="../../objects/staff/">"sources"</a>: [
+                        {
+                           <a class="tag" href="../../objects/staff-source/">"part"</a>: <a class="tag" href="../../objects/id/">"woodblocks"</a>
+                        }
+                     ]
+                  }
+               ],
+               <a class="tag" href="../../objects/staff-group/">"symbol"</a>: <a class="tag" href="../../objects/staff-symbol/">"bracket"</a>
+            }
+         ]
+      }
+   ],
+   <a class="tag" href="../../objects/root/">"parts"</a>: [
+      {
+         <a class="tag" href="../../objects/part/">"id"</a>: <a class="tag" href="../../objects/id/">"timp"</a>,
+         <a class="tag" href="../../objects/part/">"measures"</a>: [
+            {
+               <a class="tag" href="../../objects/part-measure/">"clefs"</a>: [
+                  {
+                     <a class="tag" href="../../objects/positioned-clef/">"clef"</a>: {
+                        <a class="tag" href="../../objects/clef/">"sign"</a>: <a class="tag" href="../../objects/clef-sign/">"F"</a>,
+                        <a class="tag" href="../../objects/clef/">"staffPosition"</a>: <a class="tag" href="../../objects/staff-position/">2</a>
+                     }
+                  }
+               ],
+               <a class="tag" href="../../objects/part-measure/">"sequences"</a>: [
+                  {
+                     <a class="tag" href="../../objects/sequence/">"content"</a>: [
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"quarter"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"notes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">3</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"C"</a>
+                                 }
+                              }
+                           ]
+                        },
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"quarter"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"notes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">2</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"G"</a>
+                                 }
+                              }
+                           ]
+                        },
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"half"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"notes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">3</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"C"</a>
+                                 }
+                              }
+                           ]
+                        }
+                     ]
+                  }
+               ]
+            },
+            {
+               <a class="tag" href="../../objects/part-measure/">"sequences"</a>: [
+                  {
+                     <a class="tag" href="../../objects/sequence/">"content"</a>: [],
+                     <a class="tag" href="../../objects/sequence/">"fullMeasure"</a>: {
+                        <a class="tag" href="../../objects/full-measure-rest/">"visualDuration"</a>: {
+                           <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"whole"</a>
+                        }
+                     }
+                  }
+               ]
+            }
+         ],
+         <a class="tag" href="../../objects/part/">"name"</a>: <a class="tag" href="../../objects/part-name/">"Timpani"</a>
+      },
+      {
+         <a class="tag" href="../../objects/part/">"id"</a>: <a class="tag" href="../../objects/id/">"snare"</a>,
+         <a class="tag" href="../../objects/part/">"kit"</a>: {
+            "snareDrum": {
+               <a class="tag" href="../../objects/kit-component/">"name"</a>: <a class="tag" href="../../objects/string/">"Snare drum"</a>,
+               <a class="tag" href="../../objects/kit-component/">"staffPosition"</a>: <a class="tag" href="../../objects/staff-position/">3</a>
+            }
+         },
+         <a class="tag" href="../../objects/part/">"measures"</a>: [
+            {
+               <a class="tag" href="../../objects/part-measure/">"clefs"</a>: [
+                  {
+                     <a class="tag" href="../../objects/positioned-clef/">"clef"</a>: {
+                        <a class="tag" href="../../objects/clef/">"sign"</a>: <a class="tag" href="../../objects/clef-sign/">"P"</a>,
+                        <a class="tag" href="../../objects/clef/">"staffPosition"</a>: <a class="tag" href="../../objects/staff-position/">0</a>
+                     }
+                  }
+               ],
+               <a class="tag" href="../../objects/part-measure/">"sequences"</a>: [
+                  {
+                     <a class="tag" href="../../objects/sequence/">"content"</a>: [],
+                     <a class="tag" href="../../objects/sequence/">"fullMeasure"</a>: {
+                        <a class="tag" href="../../objects/full-measure-rest/">"visualDuration"</a>: {
+                           <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"whole"</a>
+                        }
+                     }
+                  }
+               ]
+            },
+            {
+               <a class="tag" href="../../objects/part-measure/">"sequences"</a>: [
+                  {
+                     <a class="tag" href="../../objects/sequence/">"content"</a>: [
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"quarter"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"kitNotes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/kit-note/">"kitComponent"</a>: <a class="tag" href="../../objects/string/">"snareDrum"</a>
+                              }
+                           ]
+                        },
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"quarter"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"kitNotes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/kit-note/">"kitComponent"</a>: <a class="tag" href="../../objects/string/">"snareDrum"</a>
+                              }
+                           ]
+                        },
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"half"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"kitNotes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/kit-note/">"kitComponent"</a>: <a class="tag" href="../../objects/string/">"snareDrum"</a>
+                              }
+                           ]
+                        }
+                     ]
+                  }
+               ]
+            }
+         ],
+         <a class="tag" href="../../objects/part/">"name"</a>: <a class="tag" href="../../objects/part-name/">"Snare Drum"</a>
+      },
+      {
+         <a class="tag" href="../../objects/part/">"id"</a>: <a class="tag" href="../../objects/id/">"vib"</a>,
+         <a class="tag" href="../../objects/part/">"measures"</a>: [
+            {
+               <a class="tag" href="../../objects/part-measure/">"clefs"</a>: [
+                  {
+                     <a class="tag" href="../../objects/positioned-clef/">"clef"</a>: {
+                        <a class="tag" href="../../objects/clef/">"sign"</a>: <a class="tag" href="../../objects/clef-sign/">"G"</a>,
+                        <a class="tag" href="../../objects/clef/">"staffPosition"</a>: <a class="tag" href="../../objects/staff-position/">-2</a>
+                     }
+                  }
+               ],
+               <a class="tag" href="../../objects/part-measure/">"sequences"</a>: [
+                  {
+                     <a class="tag" href="../../objects/sequence/">"content"</a>: [
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"half"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"notes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">5</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"E"</a>
+                                 }
+                              },
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">5</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"G"</a>
+                                 }
+                              }
+                           ]
+                        },
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"half"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"notes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">5</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"D"</a>
+                                 }
+                              },
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">5</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"F"</a>
+                                 }
+                              }
+                           ]
+                        }
+                     ]
+                  }
+               ]
+            },
+            {
+               <a class="tag" href="../../objects/part-measure/">"sequences"</a>: [
+                  {
+                     <a class="tag" href="../../objects/sequence/">"content"</a>: [
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"whole"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"notes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">5</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"C"</a>
+                                 }
+                              },
+                              {
+                                 <a class="tag" href="../../objects/note/">"pitch"</a>: {
+                                    <a class="tag" href="../../objects/pitch/">"octave"</a>: <a class="tag" href="../../objects/octave/">5</a>,
+                                    <a class="tag" href="../../objects/pitch/">"step"</a>: <a class="tag" href="../../objects/step/">"E"</a>
+                                 }
+                              }
+                           ]
+                        }
+                     ]
+                  }
+               ]
+            }
+         ],
+         <a class="tag" href="../../objects/part/">"name"</a>: <a class="tag" href="../../objects/part-name/">"Vibraphone"</a>
+      },
+      {
+         <a class="tag" href="../../objects/part/">"id"</a>: <a class="tag" href="../../objects/id/">"woodblocks"</a>,
+         <a class="tag" href="../../objects/part/">"kit"</a>: {
+            "highBlock": {
+               <a class="tag" href="../../objects/kit-component/">"name"</a>: <a class="tag" href="../../objects/string/">"High woodblock"</a>,
+               <a class="tag" href="../../objects/kit-component/">"staffPosition"</a>: <a class="tag" href="../../objects/staff-position/">1</a>
+            },
+            "lowBlock": {
+               <a class="tag" href="../../objects/kit-component/">"name"</a>: <a class="tag" href="../../objects/string/">"Low woodblock"</a>,
+               <a class="tag" href="../../objects/kit-component/">"staffPosition"</a>: <a class="tag" href="../../objects/staff-position/">-1</a>
+            }
+         },
+         <a class="tag" href="../../objects/part/">"measures"</a>: [
+            {
+               <a class="tag" href="../../objects/part-measure/">"clefs"</a>: [
+                  {
+                     <a class="tag" href="../../objects/positioned-clef/">"clef"</a>: {
+                        <a class="tag" href="../../objects/clef/">"sign"</a>: <a class="tag" href="../../objects/clef-sign/">"P"</a>,
+                        <a class="tag" href="../../objects/clef/">"staffPosition"</a>: <a class="tag" href="../../objects/staff-position/">0</a>
+                     }
+                  }
+               ],
+               <a class="tag" href="../../objects/part-measure/">"sequences"</a>: [
+                  {
+                     <a class="tag" href="../../objects/sequence/">"content"</a>: [
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"quarter"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"kitNotes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/kit-note/">"kitComponent"</a>: <a class="tag" href="../../objects/string/">"highBlock"</a>
+                              }
+                           ]
+                        },
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"quarter"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"kitNotes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/kit-note/">"kitComponent"</a>: <a class="tag" href="../../objects/string/">"lowBlock"</a>
+                              }
+                           ]
+                        },
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"quarter"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"kitNotes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/kit-note/">"kitComponent"</a>: <a class="tag" href="../../objects/string/">"highBlock"</a>
+                              }
+                           ]
+                        },
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"quarter"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"kitNotes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/kit-note/">"kitComponent"</a>: <a class="tag" href="../../objects/string/">"lowBlock"</a>
+                              }
+                           ]
+                        }
+                     ]
+                  }
+               ]
+            },
+            {
+               <a class="tag" href="../../objects/part-measure/">"sequences"</a>: [
+                  {
+                     <a class="tag" href="../../objects/sequence/">"content"</a>: [
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"half"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"kitNotes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/kit-note/">"kitComponent"</a>: <a class="tag" href="../../objects/string/">"highBlock"</a>
+                              }
+                           ]
+                        },
+                        {
+                           <a class="tag" href="../../objects/event/">"duration"</a>: {
+                              <a class="tag" href="../../objects/note-value/">"base"</a>: <a class="tag" href="../../objects/note-value-base/">"half"</a>
+                           },
+                           <a class="tag" href="../../objects/event/">"kitNotes"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/kit-note/">"kitComponent"</a>: <a class="tag" href="../../objects/string/">"lowBlock"</a>
+                              }
+                           ]
+                        }
+                     ]
+                  }
+               ]
+            }
+         ],
+         <a class="tag" href="../../objects/part/">"name"</a>: <a class="tag" href="../../objects/part-name/">"Woodblocks"</a>
+      }
+   ],
+   <a class="tag" href="../../objects/root/">"performers"</a>: [
+      {
+         <a class="tag" href="../../objects/performer/">"id"</a>: <a class="tag" href="../../objects/id/">"perc1"</a>,
+         <b class="markuphl"><a class="tag" href="../../objects/performer/">"instrumentChanges"</a>:</b> <b class="markuphl">[</b>
+            <b class="markuphl">{</b>
+               <b class="markuphl"><a class="tag" href="../../objects/instrument-change/">"location"</a>:</b> <b class="markuphl">{</b>
+                  <b class="markuphl"><a class="tag" href="../../objects/measure-rhythmic-position/">"measure"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"m1"</a>,</b>
+                  <b class="markuphl"><a class="tag" href="../../objects/measure-rhythmic-position/">"position"</a>:</b> <b class="markuphl">{</b>
+                     <b class="markuphl"><a class="tag" href="../../objects/rhythmic-position/">"fraction"</a>:</b> <b class="markuphl">[</b>
+                        <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">0</a>,</b>
+                        <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">1</a></b>
+                     <b class="markuphl">]</b>
+                  <b class="markuphl">}</b>
+               <b class="markuphl">},</b>
+               <b class="markuphl"><a class="tag" href="../../objects/instrument-change/">"part"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"timp"</a></b>
+            <b class="markuphl">},</b>
+            <b class="markuphl">{</b>
+               <b class="markuphl"><a class="tag" href="../../objects/instrument-change/">"location"</a>:</b> <b class="markuphl">{</b>
+                  <b class="markuphl"><a class="tag" href="../../objects/measure-rhythmic-position/">"measure"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"m2"</a>,</b>
+                  <b class="markuphl"><a class="tag" href="../../objects/measure-rhythmic-position/">"position"</a>:</b> <b class="markuphl">{</b>
+                     <b class="markuphl"><a class="tag" href="../../objects/rhythmic-position/">"fraction"</a>:</b> <b class="markuphl">[</b>
+                        <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">0</a>,</b>
+                        <b class="markuphl"><a class="tag" href="../../objects/integer-unsigned/">1</a></b>
+                     <b class="markuphl">]</b>
+                  <b class="markuphl">}</b>
+               <b class="markuphl">},</b>
+               <b class="markuphl"><a class="tag" href="../../objects/instrument-change/">"part"</a>:</b> <b class="markuphl"><a class="tag" href="../../objects/id/">"snare"</a></b>
+            <b class="markuphl">}</b>
+         <b class="markuphl">],</b>
+         <a class="tag" href="../../objects/performer/">"name"</a>: <a class="tag" href="../../objects/string/">"Percussion 1"</a>,
+         <b class="markuphl"><a class="tag" href="../../objects/performer/">"parts"</a>:</b> <b class="markuphl">[</b>
+            <b class="markuphl"><a class="tag" href="../../objects/id/">"timp"</a>,</b>
+            <b class="markuphl"><a class="tag" href="../../objects/id/">"snare"</a></b>
+         <b class="markuphl">]</b>
+      },
+      {
+         <a class="tag" href="../../objects/performer/">"name"</a>: <a class="tag" href="../../objects/string/">"Percussion 2"</a>,
+         <b class="markuphl"><a class="tag" href="../../objects/performer/">"parts"</a>:</b> <b class="markuphl">[</b>
+            <b class="markuphl"><a class="tag" href="../../objects/id/">"vib"</a>,</b>
+            <b class="markuphl"><a class="tag" href="../../objects/id/">"woodblocks"</a></b>
+         <b class="markuphl">]</b>
+      }
+   ],
+   <a class="tag" href="../../objects/root/">"scores"</a>: [
+      {
+         <a class="tag" href="../../objects/score/">"layout"</a>: <a class="tag" href="../../objects/id/">"percussion"</a>,
+         <a class="tag" href="../../objects/score/">"name"</a>: <a class="tag" href="../../objects/score-name/">"Score"</a>,
+         <a class="tag" href="../../objects/score/">"pages"</a>: [
+            {
+               <a class="tag" href="../../objects/page/">"systems"</a>: [
+                  {
+                     <a class="tag" href="../../objects/system/">"measure"</a>: <a class="tag" href="../../objects/id/">"m1"</a>,
+                     <a class="tag" href="../../objects/system/">"staffChanges"</a>: [
+                        {
+                           <a class="tag" href="../../objects/staff-change/">"sources"</a>: [
+                              {
+                                 <a class="tag" href="../../objects/staff-source/">"part"</a>: <a class="tag" href="../../objects/id/">"snare"</a>
+                              }
+                           ],
+                           <a class="tag" href="../../objects/staff-change/">"staff"</a>: <a class="tag" href="../../objects/id/">"perc1Staff"</a>,
+                           <a class="tag" href="../../objects/staff-change/">"start"</a>: {
+                              <a class="tag" href="../../objects/measure-rhythmic-position/">"measure"</a>: <a class="tag" href="../../objects/id/">"m2"</a>,
+                              <a class="tag" href="../../objects/measure-rhythmic-position/">"position"</a>: {
+                                 <a class="tag" href="../../objects/rhythmic-position/">"fraction"</a>: [
+                                    <a class="tag" href="../../objects/integer-unsigned/">0</a>,
+                                    <a class="tag" href="../../objects/integer-unsigned/">1</a>
+                                 ]
+                              }
+                           }
+                        }
+                     ]
+                  }
+               ]
+            }
+         ]
+      }
+   ]
+}</div>
+
+    </main>
+</div>
+
+
+<script type="text/javascript" src="../../../static/global.js"></script>
+
+</body>
+</html>

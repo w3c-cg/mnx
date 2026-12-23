@@ -10,6 +10,8 @@
   },
   "parts": [
     {
+      "name": "Guitar",
+      "transposition": {"interval": {"staffDistance": 7, "halfSteps": 12}},
       "measures": [
         {
           "_x": {
@@ -44,7 +46,7 @@
                       "_x": {
                         "mnxdocs": {"highlight": ["tab"]}
                       },
-                      "pitch": {"step": "C", "octave": 4},
+                      "pitch": {"step": "C", "octave": 3},
                       "tab": {"string": 5, "fret": 3}
                     }
                   ]
@@ -56,7 +58,7 @@
                       "_x": {
                         "mnxdocs": {"highlight": ["tab"]}
                       },
-                      "pitch": {"step": "D", "octave": 4},
+                      "pitch": {"step": "D", "octave": 3},
                       "tab": {"string": 4, "fret": 0}
                     }
                   ]
@@ -68,7 +70,7 @@
                       "_x": {
                         "mnxdocs": {"highlight": ["tab"]}
                       },
-                      "pitch": {"step": "E", "octave": 4},
+                      "pitch": {"step": "E", "octave": 3},
                       "tab": {"string": 4, "fret": 2}
                     }
                   ]
@@ -80,7 +82,7 @@
                       "_x": {
                         "mnxdocs": {"highlight": ["tab"]}
                       },
-                      "pitch": {"step": "G", "octave": 4},
+                      "pitch": {"step": "G", "octave": 3},
                       "tab": {"string": 3, "fret": 0}
                     }
                   ]
@@ -100,28 +102,28 @@
                       "_x": {
                         "mnxdocs": {"highlight": ["tab"]}
                       },
-                      "pitch": {"step": "C", "octave": 4},
+                      "pitch": {"step": "C", "octave": 3},
                       "tab": {"string": 5, "fret": 3}
                     },
                     {
                       "_x": {
                         "mnxdocs": {"highlight": ["tab"]}
                       },
-                      "pitch": {"step": "E", "octave": 4},
+                      "pitch": {"step": "E", "octave": 3},
                       "tab": {"string": 4, "fret": 2}
                     },
                     {
                       "_x": {
                         "mnxdocs": {"highlight": ["tab"]}
                       },
-                      "pitch": {"step": "G", "octave": 4},
+                      "pitch": {"step": "G", "octave": 3},
                       "tab": {"string": 3, "fret": 0}
                     },
                     {
                       "_x": {
                         "mnxdocs": {"highlight": ["tab"]}
                       },
-                      "pitch": {"step": "C", "octave": 5},
+                      "pitch": {"step": "C", "octave": 4},
                       "tab": {"string": 2, "fret": 1}
                     }
                   ]

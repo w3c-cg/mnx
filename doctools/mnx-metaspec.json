@@ -1921,7 +1921,15 @@
             "description": [
                 "<p>Encodes a single multimeasure rest. The required attributes \"start\" and \"duration\" specify the multimeasure rest's location and length, respectively.</p>",
                 "",
-                "<p>When rendering MNX into graphical notation, applications are expected to use the value of \"duration\" as the number above the rest. If the optional \"label\" attribute is provided, that must be used instead.</p>"
+                "<p>When rendering MNX into graphical notation, applications are expected to use the value of \"duration\" as the number above the rest. If the optional \"label\" attribute is provided, that must be used instead.</p>",
+                "",
+                "<p>A multimeasure rest must not extend past the last <a href=\"../global/\">global</a> measure or overlap another multimeasure rest in the same <a href=\"../score/\">score</a>. If an MNX document contains such an invalid multimeasure rest, then consuming applications:</p>",
+                "",
+                "<ul>",
+                "<li>Should not create measures to fill out the duration</li>",
+                "<li>Can choose to refuse to parse the score</li>",
+                "<li>Can choose to shorten the multimeasure rest to fill only the number of measures that are defined in <a href=\"../global/\">global</a> and do not overlap another multimeasure rest</li>",
+                "</ul>"
             ]
         },
         "measure-count": {
